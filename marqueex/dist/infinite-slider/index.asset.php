@@ -1,1 +1,14 @@
-<?php return array('dependencies' => array('@marqueex/library', 'react', 'react-jsx-runtime', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-i18n', 'wp-primitives'), 'version' => '1607c2970ea364a8120d');
+<?php return array(
+	'dependencies' => array(
+		'@marqueex/library',
+		'react',
+		'react-jsx-runtime',
+		'wp-block-editor',
+		'wp-blocks',
+		'wp-components',
+		'wp-data',
+		'wp-i18n',
+		'wp-primitives'
+	),
+	'version' => 'eeb5efbdb6fef90e6d0a'
+);

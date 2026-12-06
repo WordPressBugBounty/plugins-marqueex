@@ -62,6 +62,19 @@ class ReviewRequest {
             return;
         }
 
+        $this->mark_first_use();
+    }
+
+    /**
+     * Record now as the first use, unless one is already recorded. Called for
+     * marquees that do not live in a post, such as the Campaign Bar.
+     */
+    public function mark_first_use() {
+        $state = $this->get_state();
+        if (!empty($state['first_use'])) {
+            return;
+        }
+
         $state['first_use'] = time();
         $this->save_state($state);
     }
@@ -148,6 +161,13 @@ class ReviewRequest {
         }
 
         if (!$this->should_ask()) {
+            return;
+        }
+
+        // One MarqueeX notice at a time. This one has the week before the Pro
+        // introduction is due to itself; after that it waits until that
+        // notice has been snoozed or dismissed.
+        if (ProNotice::get_instance()->is_due()) {
             return;
         }
 

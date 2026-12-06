@@ -67,6 +67,16 @@ class Menu {
             [$this, 'render_menu_page']
         );
 
+        // The Campaign Bar has no post to live in, so its screen needs a way in
+        // from the sidebar. Same plain-link technique as "Our Plugins" below.
+        add_submenu_page(
+            'marqueex',
+            esc_html__('Campaign Bar', 'marqueex'),
+            esc_html__('Campaign Bar', 'marqueex'),
+            'manage_options',
+            'admin.php?page=marqueex&sub_page=bar'
+        );
+
         // "Our Plugins" opens the same app on its catalogue screen. A URL as the
         // menu slug makes WordPress print it as a plain link instead of
         // registering a second page (which would break routing, see above).

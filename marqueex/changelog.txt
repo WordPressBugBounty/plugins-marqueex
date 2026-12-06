@@ -1,5 +1,35 @@
 == Changelog ==
 
+= 0.8.0 – December 6, 2026 =
+* Added: Campaign Bar, a site-wide announcement bar under MarqueeX → Campaign Bar. Start from a ready-made bar or type your own announcements, add links and a label, pick one of twelve colour schemes or your own colours, solid or a gradient, set the speed and direction, and keep it at the top while visitors scroll. A live preview shows the bar on desktop or phone as you edit, it works with any theme, right-to-left sites included, it stops while a keyboard user is on one of its links, and nothing loads while it is off.
+* Added: With MarqueeX Pro 0.5.0, the Campaign Bar runs on a schedule, counts down to your deadline, shows only on the pages and devices you choose, and gets a close button.
+* Added: When the text of a Text Marquee or News Ticker mentions a sale, a "Running a sale?" tip in its settings points to the Campaign Bar. In the block editor it can be dismissed.
+* Added: On sites without Pro, a Post Marquee block showing products gets a tip about choosing the exact products that scroll. It can be dismissed.
+* Improved: The Free vs Pro screen, the dashboard and the note about MarqueeX Pro now lead with what Pro adds to the Campaign Bar.
+* Fixed: The dashboard said Pro adds 12 more heading animations. It adds 8, plus 4 Word Roller transitions.
+* Fixed: A block marquee inside a tab, accordion or popup that was closed when the page loaded raced along once opened. It now scrolls at its set speed, and no block marquee jumps when it works out its speed after the page loads.
+* Fixed: A News Ticker block moving right showed its label twice on the site. It now shows once, at the start, as in the editor.
+* Fixed: A News Ticker block with only a few items repeats them to fill its loop, and screen readers read every repeat while the keyboard stopped on every repeated link. Each item is now read and reached once.
+* Fixed: Tabbing to a link in a block marquee could land on one that had scrolled out of sight. The marquee now moves the link into view.
+
+= 0.7.3 – December 4, 2026 =
+* Added: Limited-time offers on MarqueeX Pro — 20% off with the code UNLOCKPRO — for the week after your first marquee goes live, and during the Black Friday and Holiday sales. They appear only on MarqueeX's own screens, the Pro panels in the editors and the MarqueeX row on the Plugins screen, and the dashboard banner can be dismissed.
+* Fixed: The `[marqueex_slider]`, `[marqueex_ticker]` and `[marqueex_infinite]` shortcodes printed plain, static text. They now render through the Text Marquee and News Ticker blocks, so they scroll, take their speed, direction, gap and pause-on-hover settings, and respect reduced motion.
+* Fixed: With mouse wheel control switched on (Pro), a visitor with the cursor over a marquee could not scroll the page. Vertical scrolling now always reaches the page; a sideways gesture still drives the marquee.
+* Fixed: The Wave, Swing, Tilt and Lean Animated Heading animations (Pro) did not move.
+* Fixed: Elementor Image Marquee drew a grey, endlessly animating box behind every image, which hid transparent logos on dark backgrounds.
+* Fixed: Animated Heading and Animated Word Roller kept animating for visitors whose system asks to reduce motion.
+* Fixed: Screen readers and search engines read animated headings as a jumble of every word. They now get one readable sentence.
+* Fixed: On classic themes, the styles of every MarqueeX block loaded on every page. Now only the blocks a page uses load.
+* Fixed: Upgrade prompts offered a "free trial — no card required" that the pricing page does not have. They no longer mention a trial.
+* Fixed: The note about MarqueeX Pro on the Plugins screen never appeared for anyone who had not answered the review request. The two notes now take turns.
+* Fixed: Upgrade prompts quoted the lifetime price as the starting price. They now quote the lowest price, from $19.99 a year.
+* Fixed: The Free vs Pro screen said checkout happens inside your dashboard. It happens on wpxero.com.
+* Fixed: A block editor console warning that the control library's stylesheet was added to the editor canvas incorrectly.
+* Improved: Switching off a widget or block that published pages use now says how many pages and which, and asks before saving.
+* Improved: Posts without a featured image show a neutral placeholder in Post Marquee instead of the words "No Image".
+* Improved: Testimonial Marquee cards are the same height whatever the length of the quote.
+
 = 0.7.2 – November 22, 2026 =
 * Fixed: Post Marquee (block and Elementor widget) showed a broken image for posts without a featured image, and the Elementor card collapsed to a thin strip. It now shows the placeholder.
 * Fixed: Keyboard users could Tab into the hidden duplicate copy of a marquee (News Ticker, Post Marquee, Text and Image Marquee with links, and their Elementor widgets) — links that screen readers do not announce. Each link is now reached once.

@@ -6,6 +6,7 @@ use Wpxero\Marqueex\Traits\Singleton;
 use Wpxero\Marqueex\Core\Settings;
 use Wpxero\Marqueex\MarqueeX;
 use Wpxero\Marqueex\Core\Upsell;
+use Wpxero\Marqueex\Core\Offer;
 
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
@@ -114,6 +115,11 @@ class Enqueue {
                     // Separate attribution source so the Free vs Pro page's
                     // conversions can be told apart from the header button's.
                     'proPageUrl' => Upsell::url('admin-pro-page'),
+                    // The Campaign Bar screen's own CTA, attributed separately.
+                    'barUpgradeUrl' => Upsell::url('admin-bar-page'),
+                    'homeUrl' => home_url('/'),
+                    // The running coupon offer (welcome or seasonal), or null.
+                    'offer' => Offer::to_js('admin-offer-banner'),
                     'hasElementor' => class_exists('\\Elementor\\Plugin'),
                     // Installed but inactive needs "Activate", not "Install".
                     'elementorInstalled' => file_exists(WP_PLUGIN_DIR . '/elementor/elementor.php'),

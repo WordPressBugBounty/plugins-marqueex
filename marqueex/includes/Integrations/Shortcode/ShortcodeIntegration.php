@@ -4,6 +4,7 @@ namespace Wpxero\Marqueex\Integrations\Shortcode;
 
 use Wpxero\Marqueex\Traits\Singleton;
 use Wpxero\Marqueex\Core\Settings;
+use Wpxero\Marqueex\Core\BlockRender;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -43,105 +44,196 @@ class ShortcodeIntegration {
     }
 
     /**
-     * Render Marquee Slider Shortcode
+     * [marqueex_slider] — a Text Marquee.
+     *
+     * The shortcodes used to print bare legacy markup that no stylesheet or
+     * script targets, so they rendered as static text. Each one now renders the
+     * matching block, which brings its own styles, view script, reduced-motion
+     * handling and accessible duplicate track.
+     *
+     * @param array|string $atts
+     * @param string|null  $content
+     * @return string
      */
     public function render_slider_shortcode($atts, $content = null) {
         $atts = shortcode_atts([
-            'speed' => '30',
-            'direction' => 'left',
+            'speed'          => '30',
+            'direction'      => 'left',
             'pause_on_hover' => 'true',
-            'class' => '',
-            'id' => '',
+            'gap'            => '',
+            'class'          => '',
+            'id'             => '',
         ], $atts, 'marqueex_slider');
 
-        $unique_id = 'marqueex-slider-' . uniqid();
-        $class = !empty($atts['class']) ? ' ' . esc_attr($atts['class']) : '';
-        $id = !empty($atts['id']) ? ' id="' . esc_attr($atts['id']) . '"' : '';
-
-        $output = sprintf(
-            '<div%s class="marqueex-slider%s" data-speed="%s" data-direction="%s" data-hover-paused-enabled="%s">%s</div>',
-            $id,
-            $class,
-            esc_attr($atts['speed']),
-            esc_attr($atts['direction']),
-            esc_attr($atts['pause_on_hover']),
-            do_shortcode($content)
-        );
-
-        return $output;
+        return $this->render_as_block('marqueex/text-marquee', 'text_marquee', $atts, $content);
     }
 
     /**
-     * Render News Ticker Shortcode
+     * [marqueex_ticker] — a News Ticker with a label.
+     *
+     * @param array|string $atts
+     * @param string|null  $content
+     * @return string
      */
     public function render_ticker_shortcode($atts, $content = null) {
         $atts = shortcode_atts([
-            'speed' => '30',
-            'direction' => 'left',
+            'speed'          => '30',
+            'direction'      => 'left',
             'pause_on_hover' => 'true',
-            'label' => 'BREAKING',
-            'show_label' => 'true',
-            'class' => '',
-            'id' => '',
+            'label'          => 'BREAKING',
+            'show_label'     => 'true',
+            'gap'            => '',
+            'class'          => '',
+            'id'             => '',
         ], $atts, 'marqueex_ticker');
 
-        $unique_id = 'marqueex-ticker-' . uniqid();
-        $class = !empty($atts['class']) ? ' ' . esc_attr($atts['class']) : '';
-        $id = !empty($atts['id']) ? ' id="' . esc_attr($atts['id']) . '"' : '';
-
-        $output = '<div class="marqueex-news-ticker-wrapper">';
-
-        if ($atts['show_label'] === 'true') {
-            $output .= sprintf(
-                '<div class="marqueex-ticker-label">%s</div>',
-                esc_html($atts['label'])
-            );
-        }
-
-        $output .= sprintf(
-            '<div%s class="marqueex-news-ticker%s" data-speed="%s" data-direction="%s" data-hover-paused-enabled="%s">%s</div>',
-            $id,
-            $class,
-            esc_attr($atts['speed']),
-            esc_attr($atts['direction']),
-            esc_attr($atts['pause_on_hover']),
-            do_shortcode($content)
-        );
-
-        $output .= '</div>';
-
-        return $output;
+        return $this->render_as_block('marqueex/news-ticker', 'news_ticker', $atts, $content);
     }
 
     /**
-     * Render Infinite Slider Shortcode
+     * [marqueex_infinite] — a continuous strip of items with a configurable gap.
+     *
+     * Rendered as a Text Marquee: the Infinite Slider block is built from inner
+     * blocks, which a shortcode's text content cannot express.
+     *
+     * @param array|string $atts
+     * @param string|null  $content
+     * @return string
      */
     public function render_infinite_shortcode($atts, $content = null) {
         $atts = shortcode_atts([
-            'speed' => '30',
-            'direction' => 'left',
+            'speed'          => '30',
+            'direction'      => 'left',
             'pause_on_hover' => 'true',
-            'gap' => '20',
-            'class' => '',
-            'id' => '',
+            'gap'            => '20',
+            'class'          => '',
+            'id'             => '',
         ], $atts, 'marqueex_infinite');
 
-        $unique_id = 'marqueex-infinite-' . uniqid();
-        $class = !empty($atts['class']) ? ' ' . esc_attr($atts['class']) : '';
-        $id = !empty($atts['id']) ? ' id="' . esc_attr($atts['id']) . '"' : '';
+        return $this->render_as_block('marqueex/text-marquee', 'infinite_slider', $atts, $content);
+    }
 
-        $output = sprintf(
-            '<div%s class="marqueex-infinite-slider%s" data-speed="%s" data-direction="%s" data-hover-paused-enabled="%s" data-gap="%s">%s</div>',
-            $id,
-            $class,
-            esc_attr($atts['speed']),
-            esc_attr($atts['direction']),
-            esc_attr($atts['pause_on_hover']),
-            esc_attr($atts['gap']),
-            do_shortcode($content)
+    /**
+     * Render a shortcode through a registered MarqueeX block.
+     *
+     * @param string      $block_name Block to render.
+     * @param string      $element    Key under builder_support.shortcode.elements.
+     * @param array       $atts       Normalised shortcode attributes.
+     * @param string|null $content    Enclosed content; items are separated by "|".
+     * @return string
+     */
+    private function render_as_block($block_name, $element, array $atts, $content) {
+        if (!Settings::get('builder_support.shortcode.elements.' . $element, true)) {
+            return '';
+        }
+
+        $items = $this->parse_items((string) $content);
+        if (empty($items)) {
+            return '';
+        }
+
+        // The block may be switched off for the block editor; BlockRender
+        // registers it on demand. Plain text only if it is not built at all.
+        if (!BlockRender::ensure_registered($block_name)) {
+            return $this->wrap($atts, '<div class="marqueex-shortcode-fallback">' . esc_html(implode(' · ', wp_list_pluck($items, 'text'))) . '</div>');
+        }
+
+        $direction = strtolower((string) $atts['direction']);
+        $options   = [
+            'speed'        => max(10, min(100, absint($atts['speed']))),
+            'reverse'      => in_array($direction, ['right', 'down'], true),
+            'pauseOnHover' => $this->truthy($atts['pause_on_hover']),
+        ];
+
+        if ('' !== $atts['gap']) {
+            // The shortcode takes pixels; the blocks space items in rem.
+            $options['itemSpacing'] = round(max(0, (float) $atts['gap']) / 16, 3);
+        }
+
+        $attrs = [
+            'contentType' => 'custom',
+            'items'       => $items,
+            'options'     => $options,
+        ];
+
+        if ('marqueex/text-marquee' === $block_name) {
+            $attrs['options']['vertical'] = in_array($direction, ['up', 'down'], true);
+        }
+
+        if ('marqueex/news-ticker' === $block_name) {
+            $show = $this->truthy($atts['show_label']);
+            $attrs['label'] = [
+                'show' => $show,
+                'text' => sanitize_text_field($atts['label']),
+                'tag'  => 'span',
+            ];
+        }
+
+        return $this->wrap($atts, BlockRender::render($block_name, $attrs));
+    }
+
+    /**
+     * Split enclosed content into marquee items.
+     *
+     * Items are separated by "|". An item that is a single link keeps its URL.
+     *
+     * @param string $content
+     * @return array<int, array{text: string, url: string, isExternal: bool, nofollow: bool}>
+     */
+    private function parse_items($content) {
+        $content = do_shortcode($content);
+        $items   = [];
+
+        foreach (explode('|', $content) as $piece) {
+            $url = '';
+            if (preg_match('/<a\s[^>]*href=(["\'])(.*?)\1/i', $piece, $match)) {
+                $url = esc_url_raw($match[2]);
+            }
+
+            $text = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags($piece)));
+            if ('' === $text) {
+                continue;
+            }
+
+            $items[] = [
+                'text'       => $text,
+                'url'        => $url,
+                'isExternal' => false,
+                'nofollow'   => false,
+            ];
+        }
+
+        return $items;
+    }
+
+    /**
+     * Keep the shortcode's own class/id attributes on a wrapper.
+     *
+     * @param array  $atts
+     * @param string $html
+     * @return string
+     */
+    private function wrap(array $atts, $html) {
+        if ('' === $atts['class'] && '' === $atts['id']) {
+            return $html;
+        }
+
+        $classes = array_filter(array_map('sanitize_html_class', preg_split('/\s+/', (string) $atts['class'])));
+
+        return sprintf(
+            '<div%s%s>%s</div>',
+            '' !== $atts['id'] ? ' id="' . esc_attr($atts['id']) . '"' : '',
+            $classes ? ' class="' . esc_attr(implode(' ', $classes)) . '"' : '',
+            $html
         );
+    }
 
-        return $output;
+    /**
+     * @param mixed $value Shortcode attribute value.
+     * @return bool
+     */
+    private function truthy($value) {
+        return in_array(strtolower(trim((string) $value)), ['1', 'true', 'yes', 'on'], true);
     }
 
     /**
@@ -154,6 +246,11 @@ class ShortcodeIntegration {
         if (!$screen || !in_array($screen->base, ['post', 'post-new'])) {
             return;
         }
+
+        // The help opens in a jQuery UI dialog; WordPress doesn't load it by default.
+        // Footer scripts and late styles have not printed yet at admin_footer.
+        wp_enqueue_script('jquery-ui-dialog');
+        wp_enqueue_style('wp-jquery-ui-dialog');
 
 ?>
         <div id="marqueex-shortcode-help" style="display: none;">
@@ -172,11 +269,12 @@ class ShortcodeIntegration {
                 <p><strong><?php esc_html_e('Parameters:', 'marqueex'); ?></strong></p>
                 <ul>
                     <li><strong>speed:</strong> <?php esc_html_e('Animation speed (10-100)', 'marqueex'); ?></li>
-                    <li><strong>direction:</strong> <?php esc_html_e('left, right, up, down', 'marqueex'); ?></li>
+                    <li><strong>direction:</strong> <?php esc_html_e('left or right (up and down for marqueex_slider)', 'marqueex'); ?></li>
                     <li><strong>pause_on_hover:</strong> <?php esc_html_e('true or false', 'marqueex'); ?></li>
                     <li><strong>label:</strong> <?php esc_html_e('Label text for ticker (default: BREAKING)', 'marqueex'); ?></li>
                     <li><strong>show_label:</strong> <?php esc_html_e('Show/hide label (true or false)', 'marqueex'); ?></li>
                     <li><strong>gap:</strong> <?php esc_html_e('Gap between items in pixels', 'marqueex'); ?></li>
+                    <li><strong>|</strong> <?php esc_html_e('Separate items in the content with a vertical bar. A link around an item is kept.', 'marqueex'); ?></li>
                     <li><strong>class:</strong> <?php esc_html_e('Additional CSS classes', 'marqueex'); ?></li>
                     <li><strong>id:</strong> <?php esc_html_e('Custom ID attribute', 'marqueex'); ?></li>
                 </ul>

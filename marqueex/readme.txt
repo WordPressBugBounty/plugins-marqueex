@@ -3,7 +3,7 @@ Contributors: wpxero
 Tags: marquee, news ticker, logo carousel, scrolling text, elementor
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 0.7.2
+Stable tag: 0.8.0
 Requires PHP: 7.4
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,14 +12,17 @@ Add a marquee, news ticker, logo carousel or scrolling post slider in Elementor 
 
 == Description ==
 
-**MarqueeX is a free WordPress marquee plugin.** It adds continuously scrolling content — scrolling text, news tickers, logo carousels, image marquees, post and WooCommerce product sliders, testimonials and team strips — as **8 native Elementor widgets** and **5 native blocks for the block editor (Gutenberg)**.
+**MarqueeX is a free WordPress marquee plugin.** It adds continuously scrolling content — scrolling text, news tickers, logo carousels, image marquees, post and WooCommerce product sliders, testimonials and team strips — as **8 native Elementor widgets** and **5 native blocks for the block editor (Gutenberg)**, plus a **site-wide Campaign Bar** for announcements across the top of every page.
 
 There is no marquee limit, no watermark and no trial timer in the free version. You drop a widget or block on the page, add your content, set the speed and publish.
 
 [Documentation](https://wpxero.com/plugins/marqueex/docs/) | [MarqueeX Pro](https://wpxero.com/plugins/marqueex/pricing?utm_source=wporg&utm_medium=readme&utm_campaign=marqueex)
 
+https://www.youtube.com/watch?v=xdKBX_UTviM
+
 = What can you build with MarqueeX? =
 
+* **Campaign Bar** – a site-wide announcement bar across the top of every page, for a sale, free shipping or a launch
 * **Scrolling text marquee** – announcement bars, promo strips and sale banners that loop forever
 * **News ticker** – a "Breaking" label beside scrolling headlines, typed by hand or pulled from your latest posts
 * **Logo carousel** – an infinite client-logo or partner-logo slider that never stops or jumps
@@ -51,6 +54,21 @@ The blocks work in posts, pages and Full Site Editing templates. No page builder
 * **Animated Word Roller** – a fixed headline with a rotating word beside it
 
 Requires Elementor 3.5 or newer. Elementor Pro is not needed.
+
+= Campaign Bar: a site-wide announcement bar =
+
+Turn it on under **MarqueeX → Campaign Bar**, type your announcements and save. The bar scrolls across the top of every page of your site, with a live preview on desktop or phone while you set it up:
+
+* Four ready-made bars to start from: a sale, free shipping, new arrivals or a notice
+* Announcements with optional links
+* An optional label badge, such as "Sale" or "New"
+* Six ready-made colour schemes, or your own colours
+* Speed, direction, pause on hover, text size and bar height
+* An option to keep the bar at the top while visitors scroll
+
+It works with any theme, with or without Elementor, and loads nothing on pages while it is switched off.
+
+With [MarqueeX Pro](https://wpxero.com/plugins/marqueex/pricing?utm_source=wporg&utm_medium=readme&utm_campaign=marqueex) the bar becomes a campaign: it goes live and switches itself off on a schedule, counts down to your deadline, shows only on the pages and devices you choose, and gets a close button.
 
 = Controls on every marquee =
 
@@ -85,6 +103,7 @@ Requires Elementor 3.5 or newer. Elementor Pro is not needed.
 
 **Free, with no limits:**
 
+* A site-wide Campaign Bar for announcements on every page
 * All 8 Elementor widgets and all 5 blocks
 * Unlimited marquees on unlimited pages
 * Speed, direction, pause on hover, edge fade and responsive controls
@@ -93,6 +112,10 @@ Requires Elementor 3.5 or newer. Elementor Pro is not needed.
 
 **[MarqueeX Pro](https://wpxero.com/plugins/marqueex/pricing?utm_source=wporg&utm_medium=readme&utm_campaign=marqueex) adds:**
 
+* **Campaign Bar schedule** – set a start and an end, and the bar goes live and switches itself off on time, in your site's timezone. Cached pages take it down on time too.
+* **Live countdown** – "Ends in 2d 14h 33m 12s" at the end of the bar, or anywhere in your text with `{countdown}`. At zero it hides the bar or shows your own message.
+* **Campaign Bar targeting** – every page, the front page, chosen pages or post types, never on pages you exclude, and on desktop, tablet or phone
+* **Close button** – visitors can close the bar for as many days as you choose; a new campaign shows again
 * **Scroll interactions** – visitors spin the mouse wheel over a marquee to speed it up or reverse it, or drag it to scrub through, with momentum on release. Works on the Text, Image, News Ticker and Post Marquee widgets and on every block.
 * **Hand-picked posts** – choose exactly which posts, pages or products scroll and in what order, in the Elementor widget and the Post Marquee block
 * **Advanced Elementor query** – include or exclude by author and taxonomy term
@@ -101,7 +124,7 @@ Requires Elementor 3.5 or newer. Elementor Pro is not needed.
 * **4 more Word Roller transitions** – Horizontal, Fade, Slide and Zoom
 * **Post Marquee card layouts** – six content placements, plus Overlay, Blury and Lighten text treatments
 
-Pro is an add-on. It unlocks extra controls inside the widgets and blocks you already use, so nothing you built with the free version has to be rebuilt. [See plans and pricing](https://wpxero.com/plugins/marqueex/pricing?utm_source=wporg&utm_medium=readme&utm_campaign=marqueex).
+Pro is an add-on. It unlocks extra controls on the Campaign Bar screen and inside the widgets and blocks you already use, so nothing you built with the free version has to be rebuilt. [See plans and pricing](https://wpxero.com/plugins/marqueex/pricing?utm_source=wporg&utm_medium=readme&utm_campaign=marqueex).
 
 = How to add a marquee in Elementor =
 
@@ -146,6 +169,9 @@ The Our Plugins screen and the dashboard's recommendations show icons for other 
 = How do I add a scrolling text marquee in WordPress? =
 Install MarqueeX, edit a page, and add the **Text Marquee** block (block editor) or the **Text Marquee** widget (Elementor). Type your messages, pick a speed and direction, and publish. No code or shortcode is needed.
 
+= How do I add an announcement bar to my whole site? =
+Go to **MarqueeX → Campaign Bar**, switch the bar on, type one or more announcements and save. It scrolls across the top of every page, with any theme. MarqueeX Pro adds a schedule, a live countdown, page and device targeting and a close button.
+
 = How do I add a news ticker in WordPress? =
 Add the **News Ticker** block or Elementor widget. Set the label (for example "Breaking"), then either type your headlines or let it pull the titles of your latest posts automatically.
 
@@ -156,10 +182,10 @@ Use the **Image Marquee** block or widget. Select your logos from the media libr
 Yes, and it stays usable for free. There is no limit on how many marquees you build, no watermark, and no feature that stops working after a period. Pro adds extra controls; it does not switch the free ones off.
 
 = What do I get with MarqueeX Pro? =
-Scroll interactions (mouse wheel and drag-to-scroll), hand-picked posts and the advanced post query, eight extra Animated Heading animations, gradient and image-masked heading text, four extra Word Roller transitions, and the Post Marquee card layout controls. The full list is on the [pricing page](https://wpxero.com/plugins/marqueex/pricing?utm_source=wporg&utm_medium=readme&utm_campaign=marqueex).
+A schedule, a live countdown, page and device targeting and a close button for the Campaign Bar, plus scroll interactions (mouse wheel and drag-to-scroll), hand-picked posts and the advanced post query, eight extra Animated Heading animations, gradient and image-masked heading text, four extra Word Roller transitions, and the Post Marquee card layout controls. The full list is on the [pricing page](https://wpxero.com/plugins/marqueex/pricing?utm_source=wporg&utm_medium=readme&utm_campaign=marqueex).
 
 = Will my marquees break if I upgrade to Pro, or cancel it? =
-No. Pro is an add-on that sits alongside the free plugin. Upgrading adds controls to the marquees you already have. Without an active license, a marquee simply falls back to its free behaviour.
+No. Pro is an add-on that sits alongside the free plugin. Upgrading adds controls to the marquees you already have. Without an active license, a marquee simply falls back to its free behaviour, and the Campaign Bar shows your announcements on every page, all the time, with its schedule and countdown settings kept for when Pro is active again.
 
 = Does MarqueeX work with Elementor? =
 Yes — eight native widgets: Image Marquee, Text Marquee, Post Marquee, News Ticker, Animated Heading, Animated Word Roller, Testimonial Marquee and Team Members Marquee. Elementor 3.5 or newer is required. The free version of Elementor is enough.
@@ -206,6 +232,12 @@ Post in the plugin's support forum on WordPress.org, or read the [documentation]
 
 == Upgrade Notice ==
 
+= 0.8.0 =
+New: a site-wide Campaign Bar for announcements on every page, under MarqueeX → Campaign Bar. Your marquees are unchanged — safe to update.
+
+= 0.7.3 =
+Fixes the shortcodes, page scrolling over Pro wheel-controlled marquees and four Pro heading animations. Safe to update.
+
 = 0.7.2 =
 Fixes broken images in Post Marquee and keyboard access to marquee links. Safe to update.
 
@@ -216,6 +248,36 @@ A brand-new admin dashboard, Elements and Free vs Pro screens, and a save fix. Y
 New logo and a clearer plugin description. No functional changes — safe to update.
 
 == Changelog ==
+
+= 0.8.0 – December 6, 2026 =
+* Added: Campaign Bar, a site-wide announcement bar under MarqueeX → Campaign Bar. Start from a ready-made bar or type your own announcements, add links and a label, pick one of twelve colour schemes or your own colours, solid or a gradient, set the speed and direction, and keep it at the top while visitors scroll. A live preview shows the bar on desktop or phone as you edit, it works with any theme, right-to-left sites included, it stops while a keyboard user is on one of its links, and nothing loads while it is off.
+* Added: With MarqueeX Pro 0.5.0, the Campaign Bar runs on a schedule, counts down to your deadline, shows only on the pages and devices you choose, and gets a close button.
+* Added: When the text of a Text Marquee or News Ticker mentions a sale, a "Running a sale?" tip in its settings points to the Campaign Bar. In the block editor it can be dismissed.
+* Added: On sites without Pro, a Post Marquee block showing products gets a tip about choosing the exact products that scroll. It can be dismissed.
+* Improved: The Free vs Pro screen, the dashboard and the note about MarqueeX Pro now lead with what Pro adds to the Campaign Bar.
+* Fixed: The dashboard said Pro adds 12 more heading animations. It adds 8, plus 4 Word Roller transitions.
+* Fixed: A block marquee inside a tab, accordion or popup that was closed when the page loaded raced along once opened. It now scrolls at its set speed, and no block marquee jumps when it works out its speed after the page loads.
+* Fixed: A News Ticker block moving right showed its label twice on the site. It now shows once, at the start, as in the editor.
+* Fixed: A News Ticker block with only a few items repeats them to fill its loop, and screen readers read every repeat while the keyboard stopped on every repeated link. Each item is now read and reached once.
+* Fixed: Tabbing to a link in a block marquee could land on one that had scrolled out of sight. The marquee now moves the link into view.
+
+= 0.7.3 – December 4, 2026 =
+* Added: Limited-time offers on MarqueeX Pro — 20% off with the code UNLOCKPRO — for the week after your first marquee goes live, and during the Black Friday and Holiday sales. They appear only on MarqueeX's own screens, the Pro panels in the editors and the MarqueeX row on the Plugins screen, and the dashboard banner can be dismissed.
+* Fixed: The `[marqueex_slider]`, `[marqueex_ticker]` and `[marqueex_infinite]` shortcodes printed plain, static text. They now render through the Text Marquee and News Ticker blocks, so they scroll, take their speed, direction, gap and pause-on-hover settings, and respect reduced motion.
+* Fixed: With mouse wheel control switched on (Pro), a visitor with the cursor over a marquee could not scroll the page. Vertical scrolling now always reaches the page; a sideways gesture still drives the marquee.
+* Fixed: The Wave, Swing, Tilt and Lean Animated Heading animations (Pro) did not move.
+* Fixed: Elementor Image Marquee drew a grey, endlessly animating box behind every image, which hid transparent logos on dark backgrounds.
+* Fixed: Animated Heading and Animated Word Roller kept animating for visitors whose system asks to reduce motion.
+* Fixed: Screen readers and search engines read animated headings as a jumble of every word. They now get one readable sentence.
+* Fixed: On classic themes, the styles of every MarqueeX block loaded on every page. Now only the blocks a page uses load.
+* Fixed: Upgrade prompts offered a "free trial — no card required" that the pricing page does not have. They no longer mention a trial.
+* Fixed: The note about MarqueeX Pro on the Plugins screen never appeared for anyone who had not answered the review request. The two notes now take turns.
+* Fixed: Upgrade prompts quoted the lifetime price as the starting price. They now quote the lowest price, from $19.99 a year.
+* Fixed: The Free vs Pro screen said checkout happens inside your dashboard. It happens on wpxero.com.
+* Fixed: A block editor console warning that the control library's stylesheet was added to the editor canvas incorrectly.
+* Improved: Switching off a widget or block that published pages use now says how many pages and which, and asks before saving.
+* Improved: Posts without a featured image show a neutral placeholder in Post Marquee instead of the words "No Image".
+* Improved: Testimonial Marquee cards are the same height whatever the length of the quote.
 
 = 0.7.2 – November 22, 2026 =
 * Fixed: Post Marquee (block and Elementor widget) showed a broken image for posts without a featured image, and the Elementor card collapsed to a thin strip. It now shows the placeholder.

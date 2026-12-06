@@ -224,7 +224,65 @@ class Settings extends \WP_REST_Controller {
                     'desktop' => 1200,
                 ],
             ],
+            // Campaign Bar: a site-wide announcement bar (Features\CampaignBar).
+            'bar' => self::default_bar(),
         ];
+    }
+
+    /**
+     * Campaign Bar defaults.
+     *
+     * `items` is a list: the whole list is replaced on save (see deep_merge()).
+     * `campaign` belongs to MarqueeX Pro (schedule, countdown, targeting,
+     * close button). The free plugin never writes it, and keeps whatever is
+     * stored, so a lapsed license does not lose a campaign — see
+     * update_settings().
+     *
+     * No translated strings here: defaults are read before `init`.
+     *
+     * @return array
+     */
+    public static function default_bar() {
+        return [
+            'enabled'   => false,
+            'items'     => [],
+            'label'     => [
+                'show' => true,
+                'text' => '',
+            ],
+            'separator' => '•',
+            'options'   => [
+                'speed'        => 30,
+                'reverse'      => false,
+                'pauseOnHover' => true,
+                'itemSpacing'  => 2,
+            ],
+            'sticky'    => false,
+            'style'     => [
+                'background' => '#0f172a',
+                // On: the background runs from `background` to `gradientTo`, left to right.
+                'gradient'   => false,
+                'gradientTo' => '',
+                'color'      => '#ffffff',
+                'accent'     => '#e11d48',
+                'fontSize'   => 14,
+                'height'     => 42,
+            ],
+            'campaign'  => [],
+        ];
+    }
+
+    /**
+     * A hex colour (#rgb, #rgba, #rrggbb or #rrggbbaa), or the fallback.
+     *
+     * @param mixed  $value
+     * @param string $fallback
+     * @return string
+     */
+    public static function sanitize_color($value, $fallback) {
+        $value = is_string($value) ? strtolower(trim($value)) : '';
+
+        return preg_match('/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/', $value) ? $value : $fallback;
     }
 
     /**
@@ -276,6 +334,24 @@ class Settings extends \WP_REST_Controller {
                 'permission_callback' => [$this, 'update_settings_permission'],
             ]
         );
+
+        // Hide the current offer's banner for this user.
+        \register_rest_route(
+            $namespace,
+            '/dismiss_offer/',
+            [
+                'methods'             => ['POST'],
+                'callback'            => [$this, 'dismiss_offer'],
+                'permission_callback' => [$this, 'update_settings_permission'],
+                'args'                => [
+                    'id' => [
+                        'type'              => 'string',
+                        'required'          => true,
+                        'sanitize_callback' => 'sanitize_key',
+                    ],
+                ],
+            ]
+        );
     }
 
     /**
@@ -318,6 +394,22 @@ class Settings extends \WP_REST_Controller {
     }
 
     /**
+     * Hide an offer's banner for the current user. Per offer id, so a later
+     * offer still shows; the offer itself stays on the locked cards.
+     *
+     * @param WP_REST_Request $req request object.
+     * @return mixed
+     */
+    public function dismiss_offer(WP_REST_Request $req) {
+        $id = (string) $req->get_param('id');
+        if ('' === $id || !\Wpxero\Marqueex\Core\Offer::dismiss($id)) {
+            return $this->error('not_dismissed', \__('The offer could not be dismissed.', 'marqueex'));
+        }
+
+        return $this->success(['dismissed' => $id]);
+    }
+
+    /**
      * Get edit options permissions.
      *
      * @return bool
@@ -355,6 +447,9 @@ class Settings extends \WP_REST_Controller {
 
         if (is_array($new_settings)) {
             $current_settings = get_option(self::OPTION_NAME, []);
+            if (!is_array($current_settings)) {
+                $current_settings = [];
+            }
             // Recursive merge so partial updates ({builder_support:{gutenberg:{...}}})
             // don't clobber sibling sub-trees. Numeric/leaf values are replaced.
             $updated_settings = $this->deep_merge($current_settings, $new_settings);
@@ -362,7 +457,33 @@ class Settings extends \WP_REST_Controller {
             // Validate settings before saving
             $validated_settings = $this->validate_settings($updated_settings);
 
+            // The bar's campaign is MarqueeX Pro's to write; see default_bar().
+            $stored_campaign = (isset($current_settings['bar']['campaign']) && is_array($current_settings['bar']['campaign']))
+                ? $current_settings['bar']['campaign']
+                : [];
+            $incoming_campaign = (isset($new_settings['bar']) && is_array($new_settings['bar']) && array_key_exists('campaign', $new_settings['bar']))
+                ? $new_settings['bar']['campaign']
+                : null;
+
+            /**
+             * Filter the Campaign Bar's `campaign` settings before they are saved.
+             *
+             * Free keeps the stored value untouched. MarqueeX Pro sanitizes and
+             * returns the incoming value.
+             *
+             * @param array      $stored   Campaign currently stored.
+             * @param mixed|null $incoming Campaign sent with this save, or null if none was sent.
+             */
+            $campaign = apply_filters('marqueex/settings/bar_campaign', $stored_campaign, $incoming_campaign);
+            $validated_settings['bar']['campaign'] = is_array($campaign) ? $campaign : $stored_campaign;
+
             update_option(self::OPTION_NAME, $validated_settings);
+
+            // A live bar is a marquee in use: start the clock the review
+            // request, the Pro note and the welcome offer run on.
+            if (!empty($validated_settings['bar']['enabled']) && !empty($validated_settings['bar']['items'])) {
+                \Wpxero\Marqueex\Admin\ReviewRequest::get_instance()->mark_first_use();
+            }
 
             // Clear any cached data
             $this->clear_cache();
@@ -379,16 +500,35 @@ class Settings extends \WP_REST_Controller {
 
     /**
      * Recursive associative-array merge. Scalar/leaf values from $override win.
+     *
+     * Lists (such as the Campaign Bar's items) are values, not maps: the
+     * override replaces the base list whole. Merging them by index would
+     * bring deleted items back — saving 1 item over 3 kept items 2 and 3.
+     * An empty override leaves a map alone, as before, so a stray `[]` from
+     * JSON can never wipe a map of defaults.
      */
     private function deep_merge(array $base, array $override) {
         foreach ($override as $key => $value) {
-            if (is_array($value) && isset($base[$key]) && is_array($base[$key])) {
+            if (
+                is_array($value) && isset($base[$key]) && is_array($base[$key])
+                && !self::is_filled_list($value) && !self::is_filled_list($base[$key])
+            ) {
                 $base[$key] = $this->deep_merge($base[$key], $value);
             } else {
                 $base[$key] = $value;
             }
         }
         return $base;
+    }
+
+    /**
+     * Whether an array is a non-empty list (keys 0..n-1 in order).
+     *
+     * @param array $value
+     * @return bool
+     */
+    private static function is_filled_list(array $value) {
+        return $value !== [] && array_keys($value) === range(0, count($value) - 1);
     }
 
     /**
@@ -625,7 +765,101 @@ class Settings extends \WP_REST_Controller {
             }
         }
 
+        $settings['bar'] = self::sanitize_bar(isset($settings['bar']) && is_array($settings['bar']) ? $settings['bar'] : []);
+
         return $settings;
+    }
+
+    /**
+     * Sanitize the Campaign Bar subtree. `campaign` is passed through
+     * untouched here; update_settings() decides what is stored there.
+     *
+     * @param array $bar
+     * @return array
+     */
+    public static function sanitize_bar(array $bar) {
+        $defaults = self::default_bar();
+
+        $items = [];
+        foreach ((isset($bar['items']) && is_array($bar['items'])) ? $bar['items'] : [] as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $text = self::limit(sanitize_text_field((string) ($item['text'] ?? '')), 200);
+            if ('' === $text) {
+                continue;
+            }
+            $items[] = [
+                'text'       => $text,
+                'url'        => esc_url_raw((string) ($item['url'] ?? '')),
+                'isExternal' => !empty($item['isExternal']),
+                'nofollow'   => !empty($item['nofollow']),
+            ];
+            if (count($items) >= 20) {
+                break;
+            }
+        }
+
+        $label   = (isset($bar['label']) && is_array($bar['label'])) ? $bar['label'] : [];
+        $options = (isset($bar['options']) && is_array($bar['options'])) ? $bar['options'] : [];
+        $style   = (isset($bar['style']) && is_array($bar['style'])) ? $bar['style'] : [];
+
+        return [
+            'enabled'   => !empty($bar['enabled']),
+            'items'     => $items,
+            'label'     => [
+                'show' => array_key_exists('show', $label) ? !empty($label['show']) : $defaults['label']['show'],
+                'text' => self::limit(sanitize_text_field((string) ($label['text'] ?? '')), 30),
+            ],
+            'separator' => self::limit(sanitize_text_field((string) ($bar['separator'] ?? $defaults['separator'])), 3),
+            'options'   => [
+                'speed'        => self::clamp($options['speed'] ?? null, 10, 100, $defaults['options']['speed']),
+                'reverse'      => !empty($options['reverse']),
+                'pauseOnHover' => array_key_exists('pauseOnHover', $options) ? !empty($options['pauseOnHover']) : $defaults['options']['pauseOnHover'],
+                'itemSpacing'  => round((float) self::clamp($options['itemSpacing'] ?? null, 0, 10, $defaults['options']['itemSpacing'], true), 2),
+            ],
+            'sticky'    => !empty($bar['sticky']),
+            'style'     => [
+                'background' => self::sanitize_color($style['background'] ?? '', $defaults['style']['background']),
+                'gradient'   => !empty($style['gradient']),
+                'gradientTo' => self::sanitize_color($style['gradientTo'] ?? '', ''),
+                'color'      => self::sanitize_color($style['color'] ?? '', $defaults['style']['color']),
+                'accent'     => self::sanitize_color($style['accent'] ?? '', $defaults['style']['accent']),
+                'fontSize'   => self::clamp($style['fontSize'] ?? null, 10, 32, $defaults['style']['fontSize']),
+                'height'     => self::clamp($style['height'] ?? null, 24, 120, $defaults['style']['height']),
+            ],
+            'campaign'  => (isset($bar['campaign']) && is_array($bar['campaign'])) ? $bar['campaign'] : [],
+        ];
+    }
+
+    /**
+     * A number within [min, max], or the fallback when it is not numeric.
+     *
+     * @param mixed     $value
+     * @param int|float $min
+     * @param int|float $max
+     * @param int|float $fallback
+     * @param bool      $float    Keep decimals.
+     * @return int|float
+     */
+    private static function clamp($value, $min, $max, $fallback, $float = false) {
+        if (!is_numeric($value)) {
+            return $fallback;
+        }
+        $value = $float ? (float) $value : (int) round((float) $value);
+
+        return max($min, min($max, $value));
+    }
+
+    /**
+     * Cut a string to a number of characters.
+     *
+     * @param string $text
+     * @param int    $length
+     * @return string
+     */
+    private static function limit($text, $length) {
+        return function_exists('mb_substr') ? mb_substr($text, 0, $length) : substr($text, 0, $length);
     }
 
     /**

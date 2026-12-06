@@ -113,7 +113,21 @@ class AnimatedWordRoller extends Widget_Base {
                     </span>
                 <?php endif; ?>
 
-                <div class="marqueex-text-rotator-container">
+                <?php
+                // Screen readers get the first word as one stable sentence; the rolling
+                // list (reordered on every rotation) is hidden from them.
+                $first_word = '';
+                foreach ((array) ($settings['marqueex_word_roller_words'] ?? []) as $word_item) {
+                    if (!empty($word_item['marqueex_word_roller_text'])) {
+                        $first_word = $word_item['marqueex_word_roller_text'];
+                        break;
+                    }
+                }
+                if ($first_word !== ''): ?>
+                    <span class="sr-only"><?php echo esc_html($first_word); ?></span>
+                <?php endif; ?>
+
+                <div class="marqueex-text-rotator-container" aria-hidden="true">
                     <div style="opacity: 0;" class="marqueex-vertical-scroll-track"
                         data-total-words="<?php echo esc_attr($total_words); ?>"
                         data-rotation-delay="<?php echo esc_attr($rotation_delay); ?>"

@@ -20,7 +20,12 @@ if (!defined('ABSPATH')) {
  *    have a marquee live and can picture what Pro would add to it.
  *  - Shown after two weeks of that, only on MarqueeX's own screens and the
  *    plugins list, only to administrators, never while Pro is unlocked.
- *  - Never on the same page load as the review request: that one goes first.
+ *  - Never on the same page load as the review request. The review request
+ *    has the first week to itself (it is due a week earlier); once this
+ *    notice is due it takes the slot, and the review request comes back when
+ *    this one is snoozed or dismissed. Previously this notice waited for the
+ *    review request to be answered — and that notice has no ✕, so anyone who
+ *    simply ignored it never heard about Pro at all.
  *  - "Not now" snoozes for 60 days; "Don't show again" ends it for good, and
  *    after one snooze the next dismissal is permanent either way.
  */
@@ -107,10 +112,10 @@ class ProNotice {
             <p>
                 <?php if ($has_license) : ?>
                     <strong><?php esc_html_e('Your MarqueeX Pro license is not active yet.', 'marqueex'); ?></strong>
-                    <?php esc_html_e('Install and activate MarqueeX Pro to switch on mouse wheel and drag-to-scroll, hand-picked posts and the extra animations on this site.', 'marqueex'); ?>
+                    <?php esc_html_e('Install and activate MarqueeX Pro to switch on the Campaign Bar’s schedule and countdown, mouse wheel and drag-to-scroll, hand-picked posts and the extra animations on this site.', 'marqueex'); ?>
                 <?php else : ?>
-                    <strong><?php esc_html_e('Your marquees have been live for two weeks.', 'marqueex'); ?></strong>
-                    <?php esc_html_e('Want visitors to play with them? MarqueeX Pro lets people spin the mouse wheel to speed up or reverse a marquee, or drag to scrub through it — plus hand-picked posts and extra heading animations.', 'marqueex'); ?>
+                    <strong><?php esc_html_e('MarqueeX has been live on your site for two weeks.', 'marqueex'); ?></strong>
+                    <?php esc_html_e('Planning a sale? MarqueeX Pro puts your Campaign Bar on a schedule with a live countdown, so the offer starts and ends on time — plus wheel and drag for your marquees, hand-picked posts and extra heading animations.', 'marqueex'); ?>
                 <?php endif; ?>
             </p>
             <p>
@@ -141,6 +146,16 @@ class ProNotice {
      * @return bool
      */
     private function should_show() {
+        return $this->is_due();
+    }
+
+    /**
+     * Whether this notice is due right now. Public so the review request can
+     * stand aside instead of stacking on the same screen.
+     *
+     * @return bool
+     */
+    public function is_due() {
         if (!Upsell::should_show()) {
             return false;
         }
@@ -154,14 +169,7 @@ class ProNotice {
             return false;
         }
 
-        $review = ReviewRequest::get_instance();
-
-        // One MarqueeX notice at a time; the review request goes first.
-        if ($review->should_ask()) {
-            return false;
-        }
-
-        $first_use = $review->first_use();
+        $first_use = ReviewRequest::get_instance()->first_use();
         if (!$first_use) {
             return false;
         }

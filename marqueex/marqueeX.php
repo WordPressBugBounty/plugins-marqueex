@@ -5,7 +5,7 @@
  * Description:       Add a marquee, news ticker, logo carousel or scrolling post slider in Elementor or the block editor. 8 widgets, 5 blocks, lightweight CSS animation.
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Version:           0.7.2
+ * Version:           0.8.0
  * Author:            WPXERO
  * Author URI:        https://wpxero.com
  * License:           GPL-2.0-or-later
@@ -113,7 +113,7 @@ class MarqueeX {
         define('MARQUEEX_FILE', __FILE__);
         define('MARQUEEX_NAMESPACE', 'MARQUEEX');
         define('MARQUEEX_SLUG', 'marqueex');
-        define('MARQUEEX_VERSION', '0.7.2');
+        define('MARQUEEX_VERSION', '0.8.0');
         define('MARQUEEX_DIR_PATH', plugin_dir_path(__FILE__));
         define('MARQUEEX_ADMIN_URL', plugin_dir_url(__FILE__));
         define('MARQUEEX_WP_VERSION', (float) get_bloginfo('version'));
@@ -129,6 +129,7 @@ class MarqueeX {
         Admin\Usage::get_instance();
         Utils\SeoImprovements::get_instance();
         Utils\MetaDescription::get_instance();
+        Features\CampaignBar::get_instance();
 
         // Load integrations
         $this->load_integrations();
@@ -201,9 +202,25 @@ class MarqueeX {
 
                     // Send every Freemius pricing link — the "Upgrade" admin
                     // submenu, get_upgrade_url(), license-expired notices — to
-                    // the public pricing page instead of the in-admin screen.
+                    // the public pricing page instead of the in-admin screen,
+                    // carrying the coupon while an offer window is open.
                     $this->freemius->add_filter('pricing_url', function () {
-                        return Core\Upsell::PRICING_URL;
+                        return Core\Upsell::with_offer(Core\Upsell::PRICING_URL);
+                    });
+
+                    // MarqueeX sells without a trial (see Upsell::is_trial_available()):
+                    // keep the SDK from promoting the one configured on a plan,
+                    // and from relabelling "Upgrade" as "Start Trial", since
+                    // the pricing page those links open has no trial.
+                    $this->freemius->add_filter('show_trial', '__return_false');
+
+                    // Sites that already got that promotion keep it as a sticky
+                    // notice (and the "Start Trial" label) until it is removed.
+                    $fs = $this->freemius;
+                    add_action('admin_init', function () use ($fs) {
+                        if (method_exists($fs, 'is_in_trial_promotion') && $fs->is_in_trial_promotion()) {
+                            $fs->remove_sticky('trial_promotion');
+                        }
                     });
 
                     // The header name is 87 characters of directory search

@@ -25,7 +25,10 @@ $query        = $attributes['query'] ?? [];
 $label_attr   = $attributes['label'] ?? [];
 $separator    = $attributes['separator'] ?? [];
 
-$speed        = max(10, min(100, intval($options['speed'] ?? 30)));
+// The editor offers 10–100. The Campaign Bar (Features\CampaignBar) passes
+// slower speeds, in fractions of a step.
+$speed        = round(floatval($options['speed'] ?? 30), 2);
+$speed        = $speed > 0 ? max(1, min(100, $speed)) : 30;
 $item_spacing = isset($options['itemSpacing']) ? floatval($options['itemSpacing']) : 2;
 
 // ── Separator markup ────────────────────────────────────────────────────────
@@ -73,10 +76,15 @@ if ($content_type === 'posts') {
         $track_html .= '</div>';
     }
 } else {
-    $items = PostSource::get_instance()->pad_items(is_array($items) ? $items : []);
+    $items = is_array($items) ? array_values($items) : [];
+    // pad_items() repeats a short list so the loop has no gap. Screen readers
+    // and the keyboard get each item once: the repeats are hidden and their
+    // links skipped, like the duplicate track.
+    $unique = count($items);
+    $items  = PostSource::get_instance()->pad_items($items);
     if (!empty($items)) {
         $track_html .= '<div class="marqueex-marquee-wrapper">';
-        foreach ($items as $item) {
+        foreach ($items as $index => $item) {
             $text = $item['text'] ?? '';
             if ($text === '') {
                 continue;
@@ -84,8 +92,11 @@ if ($content_type === 'posts') {
             $url         = $item['url'] ?? '';
             $is_external = !empty($item['isExternal']);
             $nofollow    = !empty($item['nofollow']);
+            $is_repeat   = $index >= $unique;
 
-            $track_html .= '<div class="marqueex-news-item"><span class="marqueex-news-text">';
+            $track_html .= $is_repeat
+                ? '<div class="marqueex-news-item" aria-hidden="true"><span class="marqueex-news-text">'
+                : '<div class="marqueex-news-item"><span class="marqueex-news-text">';
             if (!empty($url)) {
                 $rel_parts = [];
                 $target    = '';
@@ -98,6 +109,7 @@ if ($content_type === 'posts') {
                 }
                 $rel_attr = !empty($rel_parts) ? ' rel="' . esc_attr(implode(' ', $rel_parts)) . '"' : '';
                 $track_html .= '<a href="' . esc_url($url) . '"' . $target . $rel_attr
+                    . ($is_repeat ? ' tabindex="-1"' : '')
                     . ' class="marqueex-title-link" aria-label="' . esc_attr($text) . '">'
                     . esc_html($text) . '</a>';
             } else {
@@ -155,10 +167,8 @@ $wrapper_attributes = get_block_wrapper_attributes($wrapper_args);
 ?>
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 
+    <?php // One label, at the start, in either direction — as the editor shows it. ?>
     <?php if ($show_label && $label_text) : ?>
-        <?php if (!empty($options['reverse'])) : ?>
-            <?php /* label rendered after track for reversed tickers */ ?>
-        <?php endif; ?>
         <div class="marqueex-ticker-label">
             <<?php echo esc_attr($label_tag); ?> class="marqueex-label-heading">
                 <?php echo esc_html($label_text); ?>
@@ -174,14 +184,6 @@ $wrapper_attributes = get_block_wrapper_attributes($wrapper_args);
             <?php echo \Wpxero\Marqueex\Utils\Markup::unfocusable($track_html); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         </div>
     </div>
-
-    <?php if ($show_label && $label_text && !empty($options['reverse'])) : ?>
-        <div class="marqueex-ticker-label">
-            <<?php echo esc_attr($label_tag); ?> class="marqueex-label-heading">
-                <?php echo esc_html($label_text); ?>
-            </<?php echo esc_attr($label_tag); ?>>
-        </div>
-    <?php endif; ?>
 
 </div>
 <?php

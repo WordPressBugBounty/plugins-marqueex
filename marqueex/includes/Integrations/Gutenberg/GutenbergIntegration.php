@@ -56,6 +56,8 @@ class GutenbergIntegration {
         $this->register_blocks();
 
         add_action('wp_enqueue_scripts', array($this, 'enqueue_front_scripts'));
+        // After core's "enqueue every block's style" step (priority 10).
+        add_action('wp_enqueue_scripts', array($this, 'skip_unused_block_styles'), 100);
         add_action('enqueue_block_editor_assets', array($this, 'enqueue_editor_assets'));
         add_filter('block_categories_all', array($this, 'add_custom_block_category'));
         // Fallback for blocks rendered outside their own page (e.g. injected via a
@@ -92,11 +94,15 @@ class GutenbergIntegration {
             'assetsPath' =>  MARQUEEX_ADMIN_URL . 'assets/',
             'isPremium' => \Wpxero\Marqueex\MarqueeX::is_premium_active(),
             // Upgrade destination is resolved server-side so every CTA points at the
-            // same place (Freemius in-admin pricing, or the trial when one is
-            // available) and carries its own attribution source.
+            // same place (the public pricing page, with the running offer's
+            // coupon) and carries its own attribution source.
             'upgradeUrl' => \Wpxero\Marqueex\Core\Upsell::url('block-editor'),
             'upgradeLabel' => \Wpxero\Marqueex\Core\Upsell::cta_label(),
             'upgradeMeta' => \Wpxero\Marqueex\Core\Upsell::cta_meta(),
+            'offer' => \Wpxero\Marqueex\Core\Offer::to_js('block-editor-offer'),
+            // MarqueeX → Campaign Bar, for the "Running a sale?" tip. Empty for
+            // people who cannot change the bar.
+            'barPageUrl' => current_user_can('manage_options') ? admin_url('admin.php?page=marqueex&sub_page=bar') : '',
         ));
     }
 
@@ -199,6 +205,102 @@ class GutenbergIntegration {
         foreach (parse_blocks($post->post_content) as $block) {
             $this->style_block($block);
         }
+    }
+
+    /**
+     * Keep MarqueeX block CSS off pages that don't use it on classic themes.
+     *
+     * Classic themes don't load block assets on demand, so WordPress enqueues the
+     * stylesheet of every registered block on every page — about 27 KB of
+     * MarqueeX CSS on a blog post with no marquee. Block themes already load
+     * them only where a block renders, and are left alone.
+     *
+     * Styles of the MarqueeX blocks found in the queried content (directly, in a
+     * reusable block, or via a shortcode) stay in <head>, so the usual case never
+     * flashes unstyled. Everything else is dropped. A block rendered from
+     * anywhere else — a widget area, a template part, a custom query — still
+     * gets its stylesheet: WP_Block::render() enqueues a block's style handles
+     * as it renders, and WordPress prints those late.
+     */
+    public function skip_unused_block_styles() {
+        if (is_admin() || $this->loads_block_assets_on_demand()) {
+            return;
+        }
+
+        $used = $this->blocks_in_request();
+
+        foreach (\WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $block_type) {
+            if (strpos($name, 'marqueex/') !== 0) {
+                continue;
+            }
+            // Child blocks (e.g. infinite-slider-item) ride with their parent.
+            $parent = preg_replace('/-item$/', '', $name);
+            if (isset($used[$name]) || isset($used[$parent])) {
+                continue;
+            }
+            foreach ((array) $block_type->style_handles as $handle) {
+                wp_dequeue_style($handle);
+            }
+        }
+    }
+
+    /**
+     * Whether WordPress already loads block styles only for rendered blocks.
+     *
+     * @return bool
+     */
+    private function loads_block_assets_on_demand() {
+        if (function_exists('wp_should_load_block_assets_on_demand')) { // WP 6.8+.
+            return wp_should_load_block_assets_on_demand();
+        }
+
+        return wp_should_load_separate_core_block_assets();
+    }
+
+    /**
+     * MarqueeX block names the main query's content will render.
+     *
+     * Covers singular views and archives/blog indexes that print full content.
+     * Reusable blocks are followed one level deep. Shortcodes render through
+     * the Text Marquee and News Ticker blocks.
+     *
+     * @return array<string, true>
+     */
+    private function blocks_in_request() {
+        global $wp_query;
+
+        $posts = ($wp_query instanceof \WP_Query && is_array($wp_query->posts)) ? $wp_query->posts : array();
+        $queried = get_queried_object();
+        if ($queried instanceof \WP_Post) {
+            $posts[] = $queried;
+        }
+
+        $used = array();
+        foreach ($posts as $post) {
+            $content = $post instanceof \WP_Post ? (string) $post->post_content : '';
+            if ($content === '') {
+                continue;
+            }
+
+            if (preg_match_all('/<!-- wp:block \{"ref":(\d+)/', $content, $refs)) {
+                foreach (array_unique($refs[1]) as $ref) {
+                    $reusable = get_post((int) $ref);
+                    if ($reusable instanceof \WP_Post) {
+                        $content .= $reusable->post_content;
+                    }
+                }
+            }
+
+            if (preg_match_all('#<!-- wp:(marqueex/[a-z0-9-]+)#', $content, $names)) {
+                $used += array_fill_keys($names[1], true);
+            }
+            if (strpos($content, '[marqueex_') !== false) {
+                $used['marqueex/text-marquee'] = true;
+                $used['marqueex/news-ticker']  = true;
+            }
+        }
+
+        return $used;
     }
 
     /**

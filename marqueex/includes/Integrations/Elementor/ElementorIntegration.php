@@ -81,6 +81,45 @@ class ElementorIntegration {
         add_action('elementor/element/marqueex-image-marquee/marquee_settings_section/after_section_end', [$this, 'add_interaction_upsell_section'], 15, 2);
         add_action('elementor/element/marqueex-news-ticker/marquee_settings_section/after_section_end', [$this, 'add_interaction_upsell_section'], 15, 2);
         add_action('elementor/element/marqueex-post-marquee/marquee_settings/after_section_end', [$this, 'add_interaction_upsell_section'], 15, 2);
+
+        // "Running a sale?" pointer to the Campaign Bar under custom text.
+        add_action('elementor/element/marqueex-text-marquee/content_type_section/before_section_end', [$this, 'add_sale_tip'], 10, 2);
+        add_action('elementor/element/marqueex-news-ticker/content_type_section/before_section_end', [$this, 'add_sale_tip'], 10, 2);
+    }
+
+    /**
+     * A one-line pointer to the Campaign Bar below a widget's custom text.
+     *
+     * Elementor cannot read the text the way the block editor's tip does,
+     * so this one is static: free sites only, for people who can open the
+     * Campaign Bar screen.
+     *
+     * @param \Elementor\Controls_Stack $element
+     * @param array                      $args
+     */
+    public function add_sale_tip($element, $args) {
+        if (!Upsell::should_show() || !current_user_can('manage_options')) {
+            return;
+        }
+
+        $element->add_control(
+            'marqueex_sale_tip',
+            [
+                'type'            => \Elementor\Controls_Manager::RAW_HTML,
+                'raw'             => sprintf(
+                    '<strong>%1$s</strong> %2$s <a href="%3$s" target="_blank" rel="noopener noreferrer">%4$s</a>',
+                    esc_html__('Running a sale?', 'marqueex'),
+                    esc_html__('The Campaign Bar shows it at the top of every page, and MarqueeX Pro ends it on time with a live countdown.', 'marqueex'),
+                    esc_url(admin_url('admin.php?page=marqueex&sub_page=bar')),
+                    esc_html__('Set up the Campaign Bar', 'marqueex')
+                ),
+                'content_classes' => 'elementor-descriptor marqueex-sale-tip',
+                'separator'       => 'before',
+                'condition'       => [
+                    'content_type' => 'custom',
+                ],
+            ]
+        );
     }
 
     /**

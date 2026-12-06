@@ -32,6 +32,13 @@ class Upsell {
     const PRICING_URL = 'https://wpxero.com/plugins/marqueex/pricing';
 
     /**
+     * Lowest Pro price, as the pricing page states it (Personal, yearly).
+     * Quoting the lifetime price here made Pro look three times dearer at the
+     * moment of decision. Keep in step with the pricing page.
+     */
+    const PRICE_FROM = '$19.99/year';
+
+    /**
      * Upgrade destination for a given surface.
      *
      * @param string $source Short slug identifying the control/screen the click
@@ -60,40 +67,55 @@ class Upsell {
             $url = add_query_arg('mqx_source', sanitize_key($source), $url);
         }
 
-        return $url;
+        return self::with_offer($url);
     }
 
     /**
-     * Whether a free trial can still be started on this site.
+     * Carry the running offer's coupon to the pricing page.
+     *
+     * Only while an offer window is open, and never for a site that has
+     * already paid (Offer::current() returns null there), so the account
+     * screen link of a licensed site is left alone.
+     *
+     * @param string $url
+     * @return string
+     */
+    public static function with_offer($url) {
+        $offer = Offer::current();
+        if (!$offer) {
+            return $url;
+        }
+
+        return add_query_arg(
+            [
+                'coupon'    => $offer['coupon'],
+                'mqx_offer' => $offer['id'],
+            ],
+            $url
+        );
+    }
+
+    /**
+     * Whether to offer a free trial.
+     *
+     * Always false. The Freemius product has a trial on one plan, so the SDK
+     * reported one as available — and every CTA told free users "Try Pro
+     * free · Free trial — no card required". Both halves were false: that
+     * trial requires a card, and every upgrade link opens the public pricing
+     * page, which offers no trial at all. A promise the next page breaks costs
+     * more trust than it wins. MarqueeX sells without a trial; the SDK's own
+     * trial promotion is switched off in MarqueeX::init_freemius() too.
      *
      * @return bool
      */
     public static function is_trial_available() {
-        static $available = null;
-        if ($available !== null) {
-            return $available;
-        }
-
-        $available = false;
-
-        if (function_exists('\\Wpxero\\Marqueex\\marqueex_fs')) {
-            $fs = \Wpxero\Marqueex\marqueex_fs();
-            if (
-                $fs
-                && method_exists($fs, 'has_trial_plan')
-                && method_exists($fs, 'is_trial_utilized')
-            ) {
-                try {
-                    $available = $fs->has_trial_plan()
-                        && !$fs->is_trial_utilized()
-                        && !self::has_license();
-                } catch (\Exception $e) {
-                    $available = false;
-                }
-            }
-        }
-
-        return $available;
+        /**
+         * Filter whether upgrade copy may offer a free trial. Only return true
+         * if the upgrade destination can really start one.
+         *
+         * @param bool $available
+         */
+        return (bool) apply_filters('marqueex/upsell/trial_available', false);
     }
 
     /**
@@ -108,6 +130,12 @@ class Upsell {
     public static function cta_label() {
         if (self::has_license()) {
             return __('Activate your license', 'marqueex');
+        }
+
+        $offer = Offer::current();
+        if ($offer) {
+            /* translators: %d: discount in percent. */
+            return sprintf(__('Save %d%% on Pro', 'marqueex'), $offer['percent']);
         }
 
         return self::is_trial_available()
@@ -125,9 +153,20 @@ class Upsell {
             return __('You already have a license — activate MarqueeX Pro to switch this on.', 'marqueex');
         }
 
-        return self::is_trial_available()
-            ? __('Free trial — no card required', 'marqueex')
-            : __('From $59.99 · lifetime · 30-day refund', 'marqueex');
+        $offer = Offer::current();
+        if ($offer) {
+            return Offer::meta_line($offer);
+        }
+
+        if (self::is_trial_available()) {
+            return __('Free trial — no card required', 'marqueex');
+        }
+
+        return sprintf(
+            /* translators: %s: lowest Pro price, e.g. "$19.99/year". */
+            __('From %s · 30-day refund', 'marqueex'),
+            self::PRICE_FROM
+        );
     }
 
     /**
@@ -174,6 +213,15 @@ class Upsell {
                 }
             }
         }
+
+        /**
+         * Filter whether this site counts as already having paid. Upsell copy
+         * only: switches "buy" wording to "activate" and hides offers. It does
+         * not unlock anything — that is MarqueeX::is_premium_active().
+         *
+         * @param bool $has
+         */
+        $has = (bool) apply_filters('marqueex/upsell/has_license', $has);
 
         return $has;
     }

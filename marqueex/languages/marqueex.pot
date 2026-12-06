@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MarqueeX – Smooth Marquee Slider, News Ticker & Post Marquee for Block Editor & Elementor 0.7.2\n"
+"Project-Id-Version: MarqueeX – Smooth Marquee Slider, News Ticker & Post Marquee for Block Editor & Elementor 0.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/marqueex\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-21T18:37:23+00:00\n"
+"POT-Creation-Date: 2026-12-05T14:52:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: marqueex\n"
@@ -42,10 +42,10 @@ msgstr ""
 msgid "Image Marquee"
 msgstr ""
 
-#: dist/news-ticker/render.php:147
+#: dist/news-ticker/render.php:159
 #: includes/Integrations/Elementor/Widgets/NewsTicker.php:37
 #: includes/Integrations/Elementor/Widgets/NewsTicker.php:1898
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:166
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:263
 #: admin/marqueex-admin.js:1
 #: dist/news-ticker/index.js:1
 msgid "News Ticker"
@@ -60,7 +60,7 @@ msgstr ""
 #: dist/post-marquee/render.php:146
 #: includes/Integrations/Elementor/Widgets/PostMarquee.php:26
 #: admin/marqueex-admin.js:1
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 #: dist/post-marquee/index.js:3
 msgid "Post Marquee"
 msgstr ""
@@ -75,49 +75,56 @@ msgstr ""
 
 #: includes/Admin/Menu.php:47
 #: includes/Admin/Menu.php:48
-#: includes/Integrations/Elementor/ElementorIntegration.php:279
-#: admin/marqueex-admin.js:18
+#: includes/Integrations/Elementor/ElementorIntegration.php:318
+#: admin/marqueex-admin.js:45
 msgid "MarqueeX"
 msgstr ""
 
 #: includes/Admin/Menu.php:63
 #: includes/Admin/Menu.php:64
-#: admin/marqueex-admin.js:6
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:11
+#: admin/marqueex-admin.js:41
 msgid "Dashboard"
 msgstr ""
 
+#: includes/Admin/Menu.php:74
 #: includes/Admin/Menu.php:75
-#: includes/Admin/Menu.php:76
+#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:41
+msgid "Campaign Bar"
+msgstr ""
+
+#: includes/Admin/Menu.php:85
+#: includes/Admin/Menu.php:86
 msgid "Our Plugins"
 msgstr ""
 
-#: includes/Admin/ProNotice.php:109
+#: includes/Admin/ProNotice.php:114
 msgid "Your MarqueeX Pro license is not active yet."
 msgstr ""
 
-#: includes/Admin/ProNotice.php:110
-msgid "Install and activate MarqueeX Pro to switch on mouse wheel and drag-to-scroll, hand-picked posts and the extra animations on this site."
+#: includes/Admin/ProNotice.php:115
+msgid "Install and activate MarqueeX Pro to switch on the Campaign Bar’s schedule and countdown, mouse wheel and drag-to-scroll, hand-picked posts and the extra animations on this site."
 msgstr ""
 
-#: includes/Admin/ProNotice.php:112
-msgid "Your marquees have been live for two weeks."
+#: includes/Admin/ProNotice.php:117
+msgid "MarqueeX has been live on your site for two weeks."
 msgstr ""
 
-#: includes/Admin/ProNotice.php:113
-msgid "Want visitors to play with them? MarqueeX Pro lets people spin the mouse wheel to speed up or reverse a marquee, or drag to scrub through it — plus hand-picked posts and extra heading animations."
+#: includes/Admin/ProNotice.php:118
+msgid "Planning a sale? MarqueeX Pro puts your Campaign Bar on a schedule with a live countdown, so the offer starts and ends on time — plus wheel and drag for your marquees, hand-picked posts and extra heading animations."
 msgstr ""
 
-#: includes/Admin/ProNotice.php:122
-#: admin/marqueex-admin.js:12
+#: includes/Admin/ProNotice.php:127
+#: admin/marqueex-admin.js:18
 msgid "Compare Free vs Pro"
 msgstr ""
 
-#: includes/Admin/ProNotice.php:128
+#: includes/Admin/ProNotice.php:133
 msgid "Not now"
 msgstr ""
 
-#: includes/Admin/ProNotice.php:132
+#: includes/Admin/ProNotice.php:137
 msgid "Don't show again"
 msgstr ""
 
@@ -222,89 +229,124 @@ msgstr ""
 msgid "the block editor"
 msgstr ""
 
-#: includes/Admin/ReviewRequest.php:170
+#: includes/Admin/ReviewRequest.php:190
 msgid "Enjoying MarqueeX?"
 msgstr ""
 
-#: includes/Admin/ReviewRequest.php:171
+#: includes/Admin/ReviewRequest.php:191
 msgid "You have had a marquee running for a week now. A short review on WordPress.org helps other people find the plugin — and tells us what to build next."
 msgstr ""
 
-#: includes/Admin/ReviewRequest.php:175
+#: includes/Admin/ReviewRequest.php:195
 msgid "Leave a review"
 msgstr ""
 
-#: includes/Admin/ReviewRequest.php:178
+#: includes/Admin/ReviewRequest.php:198
 msgid "Maybe later"
 msgstr ""
 
-#: includes/Admin/ReviewRequest.php:181
+#: includes/Admin/ReviewRequest.php:201
 msgid "Don't ask again"
 msgstr ""
 
-#: includes/Core/Settings.php:312
+#: includes/Admin/Usage.php:140
+#: dist/post-marquee/index.js:2
+#: dist/post-marquee/index.js:3
+msgid "(no title)"
+msgstr ""
+
+#: includes/Core/Offer.php:133
+msgid "Welcome offer"
+msgstr ""
+
+#: includes/Core/Offer.php:152
+msgid "Black Friday sale"
+msgstr ""
+
+#: includes/Core/Offer.php:161
+msgid "Holiday sale"
+msgstr ""
+
+#. translators: 1: discount in percent, 2: coupon code.
+#: includes/Core/Offer.php:192
+#, php-format
+msgid "Limited-time offer · %1$d%% off with code %2$s"
+msgstr ""
+
+#: includes/Core/Settings.php:388
 msgid "No user to dismiss for."
 msgstr ""
 
-#: includes/Core/Settings.php:327
+#: includes/Core/Settings.php:406
+msgid "The offer could not be dismissed."
+msgstr ""
+
+#: includes/Core/Settings.php:419
 msgid "User don't have permissions to change options."
 msgstr ""
 
-#: includes/Core/Settings.php:340
+#: includes/Core/Settings.php:432
 msgid "User don't have permissions to view options."
 msgstr ""
 
-#: includes/Core/Settings.php:372
+#: includes/Core/Settings.php:493
 msgid "Settings updated successfully."
 msgstr ""
 
-#: includes/Core/Settings.php:377
+#: includes/Core/Settings.php:498
 msgid "Invalid settings data provided."
 msgstr ""
 
-#: includes/Core/Settings.php:437
+#: includes/Core/Settings.php:577
 msgid "Invalid builder specified."
 msgstr ""
 
-#: includes/Core/Settings.php:458
+#: includes/Core/Settings.php:598
 msgid "Elementor is not installed. Please install Elementor to use this integration."
 msgstr ""
 
-#: includes/Core/Settings.php:465
+#: includes/Core/Settings.php:605
 msgid "Elementor is installed but not activated. Please activate Elementor to use this integration."
 msgstr ""
 
 #. translators: 1: detected Elementor version number, 2: required Elementor version number.
-#: includes/Core/Settings.php:480
+#: includes/Core/Settings.php:620
 #, php-format
 msgid "Elementor version %1$s is too old. Please update to version %2$s or higher."
 msgstr ""
 
 #. translators: %s: detected Elementor version number.
-#: includes/Core/Settings.php:488
+#: includes/Core/Settings.php:628
 #, php-format
 msgid "Elementor integration test successful. Version: %s"
 msgstr ""
 
-#: includes/Core/Settings.php:534
+#: includes/Core/Settings.php:674
 msgid "Gutenberg integration is always available."
 msgstr ""
 
-#: includes/Core/Settings.php:552
+#: includes/Core/Settings.php:692
 msgid "Shortcode integration is always available."
 msgstr ""
 
-#: includes/Core/Upsell.php:110
-#: admin/marqueex-admin.js:7
+#: includes/Core/Upsell.php:132
+#: admin/marqueex-admin.js:12
 msgid "Activate your license"
 msgstr ""
 
-#: includes/Core/Upsell.php:114
+#. translators: %d: discount in percent.
+#: includes/Core/Upsell.php:138
+#: admin/marqueex-admin.js:9
+#, php-format,js-format
+msgid "Save %d%% on Pro"
+msgstr ""
+
+#: includes/Core/Upsell.php:142
 msgid "Try Pro free"
 msgstr ""
 
-#: includes/Core/Upsell.php:115
-#: admin/marqueex-admin.js:15
+#: includes/Core/Upsell.php:143
+#: admin/marqueex-admin.js:39
 #: dist/image-marquee/index.js:1
 #: dist/infinite-slider/index.js:1
 #: dist/news-ticker/index.js:1
@@ -313,68 +355,89 @@ msgstr ""
 msgid "See what Pro adds"
 msgstr ""
 
-#: includes/Core/Upsell.php:125
+#: includes/Core/Upsell.php:153
 msgid "You already have a license — activate MarqueeX Pro to switch this on."
 msgstr ""
 
-#: includes/Core/Upsell.php:129
+#: includes/Core/Upsell.php:162
 msgid "Free trial — no card required"
 msgstr ""
 
-#: includes/Core/Upsell.php:130
-msgid "From $59.99 · lifetime · 30-day refund"
+#. translators: %s: lowest Pro price, e.g. "$19.99/year".
+#: includes/Core/Upsell.php:167
+#, php-format
+msgid "From %s · 30-day refund"
 msgstr ""
 
-#: includes/Core/Upsell.php:216
+#: includes/Core/Upsell.php:264
 msgid "PRO"
 msgstr ""
 
 #. translators: %s: name of a Pro-only option in a dropdown.
-#: includes/Core/Upsell.php:286
+#: includes/Core/Upsell.php:334
 #, php-format
 msgid "%s (Pro)"
 msgstr ""
 
-#: includes/Integrations/Elementor/ElementorIntegration.php:99
+#: includes/Features/CampaignBar.php:277
+msgid "Announcement"
+msgstr ""
+
+#: includes/Integrations/Elementor/ElementorIntegration.php:111
+#: dist/news-ticker/index.js:1
+#: dist/text-marquee/index.js:1
+msgid "Running a sale?"
+msgstr ""
+
+#: includes/Integrations/Elementor/ElementorIntegration.php:112
+msgid "The Campaign Bar shows it at the top of every page, and MarqueeX Pro ends it on time with a live countdown."
+msgstr ""
+
+#: includes/Integrations/Elementor/ElementorIntegration.php:114
+#: dist/news-ticker/index.js:1
+#: dist/text-marquee/index.js:1
+msgid "Set up the Campaign Bar"
+msgstr ""
+
+#: includes/Integrations/Elementor/ElementorIntegration.php:138
 msgid "Scroll Interactions"
 msgstr ""
 
-#: includes/Integrations/Elementor/ElementorIntegration.php:105
-#: admin/marqueex-admin.js:12
+#: includes/Integrations/Elementor/ElementorIntegration.php:144
 #: dist/image-marquee/index.js:1
 #: dist/post-marquee/index.js:3
 #: dist/text-marquee/index.js:1
 msgid "Let visitors drive the marquee"
 msgstr ""
 
-#: includes/Integrations/Elementor/ElementorIntegration.php:106
+#: includes/Integrations/Elementor/ElementorIntegration.php:145
 msgid "Turn a strip that scrolls past people into one they can grab. Visitors spin the wheel to speed it up or reverse it, or drag it to scrub through — and it eases back to your set speed on its own."
 msgstr ""
 
-#: includes/Integrations/Elementor/ElementorIntegration.php:108
-#: admin/marqueex-admin.js:17
+#: includes/Integrations/Elementor/ElementorIntegration.php:147
+#: admin/marqueex-admin.js:43
 msgid "Mouse wheel control with adjustable sensitivity"
 msgstr ""
 
-#: includes/Integrations/Elementor/ElementorIntegration.php:109
+#: includes/Integrations/Elementor/ElementorIntegration.php:148
 msgid "Drag to scroll, with flick momentum on release"
 msgstr ""
 
-#: includes/Integrations/Elementor/ElementorIntegration.php:110
+#: includes/Integrations/Elementor/ElementorIntegration.php:149
 msgid "Optional \"scroll sets direction\" mode"
 msgstr ""
 
-#: includes/Integrations/Elementor/ElementorIntegration.php:112
+#: includes/Integrations/Elementor/ElementorIntegration.php:151
 msgid "Unlock scroll interactions"
 msgstr ""
 
 #. translators: 1: required Elementor version, 2: installed Elementor version
-#: includes/Integrations/Elementor/ElementorIntegration.php:154
+#: includes/Integrations/Elementor/ElementorIntegration.php:193
 #, php-format
 msgid "MarqueeX needs Elementor %1$s or newer to add its widgets. You are running %2$s — the MarqueeX widgets will not appear in the Elementor panel until it is updated. The MarqueeX blocks in the block editor are unaffected."
 msgstr ""
 
-#: includes/Integrations/Elementor/ElementorIntegration.php:156
+#: includes/Integrations/Elementor/ElementorIntegration.php:195
 msgid "an older version"
 msgstr ""
 
@@ -609,6 +672,7 @@ msgstr ""
 #: includes/Integrations/Elementor/Widgets/NewsTicker.php:481
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:441
 #: includes/Traits/AnimatedHeading/AnimationControls.php:61
+#: admin/marqueex-admin.js:25
 #: dist/image-marquee/index.js:1
 #: dist/news-ticker/index.js:1
 #: dist/post-marquee/index.js:3
@@ -779,6 +843,7 @@ msgstr ""
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:371
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:719
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:755
+#: admin/marqueex-admin.js:19
 #: dist/image-marquee/index.js:1
 #: dist/news-ticker/index.js:1
 msgid "None"
@@ -863,6 +928,7 @@ msgstr ""
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:372
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:614
 #: includes/Traits/AnimatedHeading/TitleControls.php:32
+#: admin/marqueex-admin.js:25
 #: dist/news-ticker/index.js:1
 #: dist/text-marquee/index.js:1
 msgid "Text"
@@ -900,6 +966,8 @@ msgstr ""
 
 #: includes/Integrations/Elementor/Widgets/NewsTicker.php:244
 #: includes/Integrations/Elementor/Widgets/NewsTicker.php:1197
+#: admin/marqueex-admin.js:24
+#: admin/marqueex-admin.js:25
 #: dist/news-ticker/index.js:1
 msgid "Label"
 msgstr ""
@@ -948,6 +1016,7 @@ msgstr ""
 #: includes/Integrations/Elementor/Widgets/NewsTicker.php:862
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:356
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:833
+#: admin/marqueex-admin.js:25
 #: dist/news-ticker/index.js:1
 msgid "Separator"
 msgstr ""
@@ -983,6 +1052,7 @@ msgstr ""
 #: includes/Integrations/Elementor/Widgets/NewsTicker.php:1209
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:508
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:1001
+#: admin/marqueex-admin.js:25
 msgid "Background"
 msgstr ""
 
@@ -992,6 +1062,7 @@ msgstr ""
 #: includes/Integrations/Elementor/Widgets/TeamMembersMarquee.php:145
 #: includes/Integrations/Elementor/Widgets/TestimonialMarquee.php:160
 #: includes/Integrations/Elementor/Widgets/TextMarquee.php:571
+#: admin/marqueex-admin.js:25
 #: dist/image-marquee/index.js:1
 #: dist/text-marquee/index.js:1
 msgid "Height"
@@ -1458,6 +1529,7 @@ msgstr ""
 #: includes/Integrations/Elementor/Widgets/TeamMembersMarquee.php:290
 #: includes/Traits/AnimatedHeading/TitleControls.php:60
 #: includes/Traits/AnimatedWordRoller/ContentControls.php:116
+#: admin/marqueex-admin.js:25
 msgid "Left"
 msgstr ""
 
@@ -1470,6 +1542,7 @@ msgstr ""
 #: includes/Integrations/Elementor/Widgets/TeamMembersMarquee.php:298
 #: includes/Traits/AnimatedHeading/TitleControls.php:68
 #: includes/Traits/AnimatedWordRoller/ContentControls.php:124
+#: admin/marqueex-admin.js:25
 msgid "Right"
 msgstr ""
 
@@ -1491,6 +1564,7 @@ msgstr ""
 #: includes/Integrations/Elementor/Widgets/TestimonialMarquee.php:56
 #: includes/Traits/AnimatedWordRoller/ContentControls.php:18
 #: includes/Traits/AnimatedWordRoller/StyleControls.php:19
+#: admin/marqueex-admin.js:25
 #: dist/image-marquee/index.js:1
 #: dist/news-ticker/index.js:1
 #: dist/text-marquee/index.js:1
@@ -1570,64 +1644,68 @@ msgstr ""
 msgid "Icon Spacing"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:161
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:258
 msgid "MarqueeX Shortcodes"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:163
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:260
 msgid "Marquee Slider"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:169
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:266
 #: admin/marqueex-admin.js:1
 msgid "Infinite Slider"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:172
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:269
 msgid "Parameters:"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:174
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:271
 msgid "Animation speed (10-100)"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:175
-msgid "left, right, up, down"
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:272
+msgid "left or right (up and down for marqueex_slider)"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:176
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:273
 msgid "true or false"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:177
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:274
 msgid "Label text for ticker (default: BREAKING)"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:178
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:275
 msgid "Show/hide label (true or false)"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:179
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:276
 msgid "Gap between items in pixels"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:180
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:277
+msgid "Separate items in the content with a vertical bar. A link around an item is kept."
+msgstr ""
+
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:278
 msgid "Additional CSS classes"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:181
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:279
 msgid "Custom ID attribute"
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:213
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:311
 msgid "Basic marquee slider with customizable speed and direction."
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:217
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:315
 msgid "News ticker with optional label and customizable settings."
 msgstr ""
 
-#: includes/Integrations/Shortcode/ShortcodeIntegration.php:221
+#: includes/Integrations/Shortcode/ShortcodeIntegration.php:319
 msgid "Infinite slider with configurable gap and hover pause."
 msgstr ""
 
@@ -1640,6 +1718,7 @@ msgid "Outline"
 msgstr ""
 
 #: includes/Traits/AnimatedHeading/AnimatedTextEffectControls.php:30
+#: admin/marqueex-admin.js:25
 #: dist/marqueex.js:1
 msgid "Gradient"
 msgstr ""
@@ -1831,12 +1910,14 @@ msgid "Delay Before Erase (sec)"
 msgstr ""
 
 #: includes/Traits/AnimatedHeading/AnimationControls.php:165
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:41
 msgid "On"
 msgstr ""
 
 #: includes/Traits/AnimatedHeading/AnimationControls.php:166
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:41
 msgid "Off"
 msgstr ""
 
@@ -2068,7 +2149,7 @@ msgid "Offset"
 msgstr ""
 
 #: includes/Traits/PostQuery/PostQueryControls.php:136
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "All"
 msgstr ""
 
@@ -2146,8 +2227,8 @@ msgid "Documentation for MarqueeX"
 msgstr ""
 
 #: includes/Utils/SeoImprovements.php:63
-#: admin/marqueex-admin.js:12
 #: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:45
 msgid "Documentation"
 msgstr ""
 
@@ -2156,7 +2237,7 @@ msgid "Support for MarqueeX"
 msgstr ""
 
 #: includes/Utils/SeoImprovements.php:64
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:45
 msgid "Support"
 msgstr ""
 
@@ -2205,7 +2286,7 @@ msgid "Wheel & drag"
 msgstr ""
 
 #: admin/marqueex-admin.js:1
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Hand-picked posts"
 msgstr ""
 
@@ -2242,9 +2323,10 @@ msgid "Pro adds: %s. Compare Free vs Pro."
 msgstr ""
 
 #: admin/marqueex-admin.js:3
-#: admin/marqueex-admin.js:7
-#: admin/marqueex-admin.js:17
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:41
+#: admin/marqueex-admin.js:43
+#: admin/marqueex-admin.js:45
 #: dist/marqueex.js:1
 msgid "Pro"
 msgstr ""
@@ -2308,413 +2390,1191 @@ msgid "See all %d plugins"
 msgstr ""
 
 #: admin/marqueex-admin.js:6
-msgid "Getting started"
+msgid "days"
 msgstr ""
 
 #: admin/marqueex-admin.js:6
+msgid "hrs"
+msgstr ""
+
+#: admin/marqueex-admin.js:6
+msgid "min"
+msgstr ""
+
+#: admin/marqueex-admin.js:6
+msgid "sec"
+msgstr ""
+
+#: admin/marqueex-admin.js:6
+msgid "Copied"
+msgstr ""
+
+#: admin/marqueex-admin.js:6
+msgid "Copy code"
+msgstr ""
+
+#. translators: %d: discount in percent.
+#: admin/marqueex-admin.js:7
+#, js-format
+msgid "%d%% off MarqueeX Pro"
+msgstr ""
+
+#: admin/marqueex-admin.js:7
+msgid "A thank-you for building your first marquee. Limited-time offer — use the code at checkout."
+msgstr ""
+
+#: admin/marqueex-admin.js:7
+msgid "Limited-time offer — use the code at checkout."
+msgstr ""
+
+#. translators: 1: discount in percent, 2: coupon code.
+#: admin/marqueex-admin.js:8
+#, js-format
+msgid "%1$d%% off Pro · code %2$s ·"
+msgstr ""
+
+#: admin/marqueex-admin.js:9
+msgid "Leaves your dashboard in"
+msgstr ""
+
+#. translators: %d: whole days the offer stays on the dashboard.
+#: admin/marqueex-admin.js:10
+#, js-format
+msgid "%d day left."
+msgid_plural "%d days left."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/marqueex-admin.js:10
+msgid "Hide this offer"
+msgstr ""
+
+#. translators: countdown, 1: days, 2: hours, 3: minutes, 4: seconds. Keep it short.
+#: admin/marqueex-admin.js:11
+#, js-format
+msgid "%1$dd %2$sh %3$sm %4$ss"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Your announcement scrolls here"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Midnight"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+#: admin/marqueex-admin.js:22
+msgid "Sale"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Royal"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Forest"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Sunshine"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Paper"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+#: dist/marqueex.js:1
+msgid "Sunset"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+#: dist/marqueex.js:1
+msgid "Ocean"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Aurora"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Lagoon"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Galaxy"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Peach"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+#: admin/marqueex-admin.js:41
+msgid "Schedule"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Starts and stops on its own, in your site’s timezone."
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Live countdown"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "“Ends in 2d 14h” at the end of the bar, or anywhere in your text."
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Targeting"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Every page, the front page, chosen pages or post types — on desktop, tablet or phone."
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+#: admin/marqueex-admin.js:41
+msgid "Close button"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Visitors can hide it. A new campaign shows again."
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+#: admin/marqueex-admin.js:22
+msgid "Weekend sale: 30% off everything"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+#: admin/marqueex-admin.js:22
+msgid "Free shipping on orders over $50"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Ends in"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Starts Friday, 00:00"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Ends Monday, 23:59"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Shop pages only"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Demo countdown"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
+msgid "Getting started"
+msgstr ""
+
+#: admin/marqueex-admin.js:11
 msgid "Get your first marquee running"
 msgstr ""
 
 #. translators: %s: the current user's display name.
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 #, js-format
 msgid "Welcome back, %s"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Welcome back"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Logo strips, announcement bars, news tickers and post carousels — in the editor you already use. It takes about a minute, and every widget and block is already switched on."
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Logo strips, announcement bars, news tickers and post carousels for the block editor and Elementor."
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Create a page"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Read the docs"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
-#: admin/marqueex-admin.js:13
+#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:30
+#: admin/marqueex-admin.js:32
 msgid "Block editor"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Open the inserter and search \"marquee\"."
 msgstr ""
 
-#: admin/marqueex-admin.js:7
-#: admin/marqueex-admin.js:13
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:30
+#: admin/marqueex-admin.js:32
+#: admin/marqueex-admin.js:39
 msgid "Elementor"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Search the widget panel for \"marquee\"."
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Activate Elementor to use the 8 widgets."
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Install Elementor to use the 8 widgets."
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Got it — hide this"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Switched on"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Integration off"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Elementor not active"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Elementor not installed"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Overview"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Elementor widgets"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:39
 msgid "Blocks"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Live on"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "page"
 msgid_plural "pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Add your first marquee"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Published content using MarqueeX"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Plan"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:43
 msgid "Free"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "All features unlocked"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Compare plans"
 msgstr ""
 
-#: admin/marqueex-admin.js:7
+#: admin/marqueex-admin.js:12
 msgid "Your toolkit"
 msgstr ""
 
 #. translators: 1: number of elements, 2: number switched on.
-#: admin/marqueex-admin.js:8
+#: admin/marqueex-admin.js:13
 #, js-format
 msgid "%1$d elements · %2$d switched on"
 msgstr ""
 
-#: admin/marqueex-admin.js:8
+#: admin/marqueex-admin.js:13
 msgid "Manage"
 msgstr ""
 
 #. translators: %s: list of Pro features.
-#: admin/marqueex-admin.js:9
+#: admin/marqueex-admin.js:14
 #, js-format
 msgid "Pro unlocked: %s"
 msgstr ""
 
 #. translators: %s: list of Pro features.
-#: admin/marqueex-admin.js:10
+#: admin/marqueex-admin.js:15
 #, js-format
 msgid "Pro adds: %s"
 msgstr ""
 
 #. translators: %s: builder name.
-#: admin/marqueex-admin.js:11
+#: admin/marqueex-admin.js:16
 #, js-format
 msgid "On in %s"
 msgstr ""
 
 #. translators: %s: builder name.
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:17
 #, js-format
 msgid "Off in %s"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#. translators: Tag on a newly added screen in the MarqueeX menu. Keep it short.
+#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:22
+#: admin/marqueex-admin.js:40
+#: admin/marqueex-admin.js:43
+msgid "New"
+msgstr ""
+
+#: admin/marqueex-admin.js:17
+msgid "Free shipping on every order this week"
+msgstr ""
+
+#: admin/marqueex-admin.js:17
+msgid "New arrivals are in — take a look"
+msgstr ""
+
+#: admin/marqueex-admin.js:17
+msgid "Live"
+msgstr ""
+
+#. translators: %d: number of announcements.
+#: admin/marqueex-admin.js:18
+#, js-format
+msgid "On every page of your site, with %d announcement."
+msgid_plural "On every page of your site, with %d announcements."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/marqueex-admin.js:18
+msgid "Announce a sale, free shipping or a launch across the top of every page."
+msgstr ""
+
+#: admin/marqueex-admin.js:18
+msgid "Edit the bar"
+msgstr ""
+
+#: admin/marqueex-admin.js:18
+msgid "Set up the bar"
+msgstr ""
+
+#: admin/marqueex-admin.js:18
 msgid "Pro is active"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
 msgid "Everything is unlocked"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
-msgid "Scroll interactions, hand-picked posts, extra animations and card layouts are available in every widget and block."
+#: admin/marqueex-admin.js:18
+msgid "The Campaign Bar’s schedule, countdown, targeting and close button, plus scroll interactions, hand-picked posts, extra animations and card layouts in your widgets and blocks."
 msgstr ""
 
-#: admin/marqueex-admin.js:12
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:25
+#: admin/marqueex-admin.js:41
+#: admin/marqueex-admin.js:43
 msgid "MarqueeX Pro"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
 msgid "Your license is ready to switch on"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
-msgid "Go on — drag it"
+#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:43
+msgid "Run sales that end on time"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
+msgid "Campaign Bar schedule and live countdown"
+msgstr ""
+
+#: admin/marqueex-admin.js:18
+msgid "The bar only where it belongs, with a close button"
+msgstr ""
+
+#: admin/marqueex-admin.js:18
 msgid "Mouse wheel and drag-to-scroll"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:43
 msgid "Hand-picked posts in any order"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
-msgid "12 more heading animations"
-msgstr ""
-
-#: admin/marqueex-admin.js:12
-msgid "Post card layouts and text effects"
-msgstr ""
-
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
 msgid "Guides for every widget and block"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
 msgid "Support forum"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
 msgid "Ask a question, report a bug"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
 msgid "Rate MarqueeX"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
 msgid "A review helps others find it"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
 msgid "Resources"
 msgstr ""
 
-#: admin/marqueex-admin.js:12
+#: admin/marqueex-admin.js:18
 msgid "More plugins by WPXERO"
 msgstr ""
 
 #. translators: %d: number of plugins.
-#: admin/marqueex-admin.js:13
+#: admin/marqueex-admin.js:19
 #, js-format
 msgid "%d free plugins from the same team"
 msgstr ""
 
-#: admin/marqueex-admin.js:13
+#: admin/marqueex-admin.js:19
+msgid "e.g. Free shipping on every order this week"
+msgstr ""
+
+#. translators: %d: position of the announcement.
+#: admin/marqueex-admin.js:20
+#, js-format
+msgid "Announcement %d"
+msgstr ""
+
+#. translators: %d: position of the announcement.
+#: admin/marqueex-admin.js:21
+#, js-format
+msgid "Link for announcement %d"
+msgstr ""
+
+#: admin/marqueex-admin.js:21
+msgid "New tab"
+msgstr ""
+
+#. translators: %d: position of the announcement.
+#: admin/marqueex-admin.js:22
+#, js-format
+msgid "Add a link to announcement %d"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Add a link"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+#: dist/post-marquee/index.js:3
+msgid "Move up"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+#: dist/post-marquee/index.js:3
+msgid "Move down"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+#: dist/image-marquee/index.js:1
+#: dist/marqueex.js:1
+#: dist/post-marquee/index.js:3
+msgid "Remove"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Start with a ready-made bar"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Pick one and make it yours, or write your own. Nothing goes live until you save."
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Ready-made bars"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Use code SAVE30 at checkout"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Free shipping"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Shipping"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Easy 30-day returns"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "New arrivals"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "The spring collection is here"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Shop the new arrivals today"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Notice"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "We’re closed on Monday for the public holiday"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Orders placed over the weekend ship on Tuesday"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Write your own"
+msgstr ""
+
+#: admin/marqueex-admin.js:22
+msgid "Add announcement"
+msgstr ""
+
+#. translators: %d: maximum number of announcements.
+#: admin/marqueex-admin.js:23
+#, js-format
+msgid "That’s the limit: %d announcement."
+msgid_plural "That’s the limit: %d announcements."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of announcements, 2: the most there can be.
+#: admin/marqueex-admin.js:24
+#, js-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: admin/marqueex-admin.js:24
+msgid "The bar stays hidden until an announcement has some text."
+msgstr ""
+
+#: admin/marqueex-admin.js:24
+msgid "Running a sale? MarqueeX Pro ends the bar on time and counts down to the end."
+msgstr ""
+
+#: admin/marqueex-admin.js:24
+msgid "See how"
+msgstr ""
+
+#: admin/marqueex-admin.js:24
+msgid "A short tag at the start of the bar, such as SALE or NEW."
+msgstr ""
+
+#: admin/marqueex-admin.js:24
+msgid "Show the label"
+msgstr ""
+
+#: admin/marqueex-admin.js:24
+msgid "SALE"
+msgstr ""
+
+#. translators: %s: name of a colour setting, e.g. "Background".
+#: admin/marqueex-admin.js:25
+#, js-format
+msgid "Reset %s"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+#: dist/marqueex.js:1
+msgid "Reset"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Colour scheme"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "A starting point. Fine-tune the colours below."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Colour schemes"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Runs from the label’s side of the bar to the other end."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Solid"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Colours"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Gradient start"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Gradient end"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "The text is hard to read on part of this background. Try a lighter or darker text colour."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "The text is hard to read on this background. Try a lighter or darker text colour."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Text size"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Shown between announcements."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "How fast the announcements scroll past."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Slow"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Fast"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+#: dist/infinite-slider/index.js:1
+msgid "Direction"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "The way the announcements move."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+#: dist/image-marquee/index.js:1
+#: dist/infinite-slider/index.js:1
+#: dist/news-ticker/index.js:1
+#: dist/text-marquee/index.js:1
+msgid "Pause on hover"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Stops while the pointer is over the bar, so links are easy to click."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Stay at the top"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Keeps the bar in view while visitors scroll. Leave off if your theme has a sticky header."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Let the bar start and stop itself"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Set a start and an end in your site’s timezone. The bar goes live on time and switches itself off when the offer ends, even on cached pages."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Count down to the deadline"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "A live “Ends in 2d 14h 33m 12s” at the end of the bar, or anywhere in your text. At zero it hides the bar or shows your own message."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Show it only where it belongs"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Every page, the front page, chosen pages or content types. Keep it off checkout, and choose desktop, tablet or phone."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Let visitors close it"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "A close button that remembers the choice for as many days as you pick. Your next campaign shows again."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Your bar mentions a sale. Pro ends it on time, so nobody lands on an offer that has already ended."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+#: admin/marqueex-admin.js:43
+msgid "Your bar, with Pro"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+#: admin/marqueex-admin.js:43
+msgid "A sale bar, with Pro"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+#: admin/marqueex-admin.js:39
+msgid "Desktop"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Phone"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Live preview"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Preview on"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "This section could not be shown. Update MarqueeX Pro, then reload the page."
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "Medium speed"
+msgstr ""
+
+#: admin/marqueex-admin.js:25
+msgid "What the bar says. Each announcement scrolls past in turn; add a link to make it clickable."
+msgstr ""
+
+#. translators: %d: number of announcements.
+#: admin/marqueex-admin.js:26
+#, js-format
+msgid "%d announcement"
+msgid_plural "%d announcements"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/marqueex-admin.js:26
+msgid "Nothing to show yet"
+msgstr ""
+
+#: admin/marqueex-admin.js:26
+msgid "Design"
+msgstr ""
+
+#: admin/marqueex-admin.js:26
+msgid "Colours, size and what goes between announcements."
+msgstr ""
+
+#. translators: %s: colour scheme name, e.g. Midnight.
+#: admin/marqueex-admin.js:27
+#, js-format
+msgid "%s colours"
+msgstr ""
+
+#: admin/marqueex-admin.js:27
+msgid "Custom gradient"
+msgstr ""
+
+#: admin/marqueex-admin.js:27
+msgid "Custom colours"
+msgstr ""
+
+#: admin/marqueex-admin.js:27
+msgid "Motion"
+msgstr ""
+
+#: admin/marqueex-admin.js:27
+msgid "How the bar moves, and whether it follows visitors down the page."
+msgstr ""
+
+#. translators: %s: speed, e.g. "Medium speed".
+#: admin/marqueex-admin.js:28
+#, js-format
+msgid "%s, moving right"
+msgstr ""
+
+#. translators: %s: speed, e.g. "Medium speed".
+#: admin/marqueex-admin.js:29
+#, js-format
+msgid "%s, moving left"
+msgstr ""
+
+#: admin/marqueex-admin.js:29
+msgid "Live on your site"
+msgstr ""
+
+#: admin/marqueex-admin.js:29
+msgid "Not on your site"
+msgstr ""
+
+#: admin/marqueex-admin.js:29
+msgid "View site"
+msgstr ""
+
+#: admin/marqueex-admin.js:29
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/marqueex-admin.js:29
+msgid "(MarqueeX Pro)"
+msgstr ""
+
+#: admin/marqueex-admin.js:29
+msgid "Turn it on, start from a ready-made bar or write your own, and save."
+msgstr ""
+
+#. translators: %d: number of announcements.
+#: admin/marqueex-admin.js:30
+#, js-format
+msgid "Your %d announcement is kept. Turn the bar on to show it across the top of every page."
+msgid_plural "Your %d announcements are kept. Turn the bar on to show them across the top of every page."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/marqueex-admin.js:30
+msgid "Turn it on, write your announcements and save."
+msgstr ""
+
+#: admin/marqueex-admin.js:30
+msgid "The Campaign Bar is switched off"
+msgstr ""
+
+#: admin/marqueex-admin.js:30
+msgid "Still live on your site: save to switch it off."
+msgstr ""
+
+#: admin/marqueex-admin.js:30
+msgid "Turn on the bar"
+msgstr ""
+
+#: admin/marqueex-admin.js:30
+msgid "Works with any theme. Nothing loads while it’s off."
+msgstr ""
+
+#: admin/marqueex-admin.js:30
+msgid "Turn on"
+msgstr ""
+
+#. translators: %d: number of published pages/posts.
+#: admin/marqueex-admin.js:31
+#, js-format
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/marqueex-admin.js:31
+msgid "See where"
+msgstr ""
+
+#. translators: %d: number of further pages not listed.
+#: admin/marqueex-admin.js:32
+#, js-format
+msgid "and %d more"
+msgid_plural "and %d more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/marqueex-admin.js:32
 msgid "Adds the MarqueeX blocks to the inserter — in posts, pages and Full Site Editing templates."
 msgstr ""
 
-#: admin/marqueex-admin.js:13
+#: admin/marqueex-admin.js:32
 msgid "blocks"
 msgstr ""
 
-#: admin/marqueex-admin.js:13
+#: admin/marqueex-admin.js:32
 msgid "Adds the MarqueeX widgets to the Elementor panel. Search the panel for \"marquee\" to find them."
 msgstr ""
 
-#: admin/marqueex-admin.js:13
+#: admin/marqueex-admin.js:32
 msgid "widgets"
 msgstr ""
 
+#. translators: %s: number of pages, e.g. "3 pages".
+#: admin/marqueex-admin.js:33
+#, js-format
+msgid "Live on %s"
+msgstr ""
+
+#. translators: %d: number of published pages.
+#: admin/marqueex-admin.js:34
+#, js-format
+msgid "Used on %d published page. It disappears from it when you save; the content is kept."
+msgid_plural "Used on %d published pages. It disappears from them when you save; the content is kept."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of published pages.
+#: admin/marqueex-admin.js:35
+#, js-format
+msgid "In %d published page, hidden while switched off."
+msgid_plural "In %d published pages, hidden while switched off."
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: 1: number switched on, 2: total, 3: "blocks" or "widgets".
-#: admin/marqueex-admin.js:14
+#: admin/marqueex-admin.js:36
 #, js-format
 msgid "%1$d of %2$d %3$s on"
 msgstr ""
 
 #. translators: %s: builder name.
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:37
 #, js-format
 msgid "%s integration"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:37
 msgid "Elementor is not installed or active, so these widgets are unavailable. Your choices below are kept for when it is."
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#. translators: 1: number of published pages, 2: "blocks" or "widgets".
+#: admin/marqueex-admin.js:38
+#, js-format
+msgid "%1$d published page uses these %2$s. They disappear from it when you save; the content is kept, so switching back on restores them."
+msgid_plural "%1$d published pages use these %2$s. They disappear from them when you save; the content is kept, so switching back on restores them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of published pages, 2: "blocks" or "widgets".
+#: admin/marqueex-admin.js:39
+#, js-format
+msgid "%1$d published page has MarqueeX %2$s that stay hidden while this is off."
+msgid_plural "%1$d published pages have MarqueeX %2$s that stay hidden while this is off."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/marqueex-admin.js:39
 msgid "Off — nothing from MarqueeX is registered here, and no scripts or styles load for it."
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Choose which ones appear"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Enable all"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Disable all"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Mobile"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Mobile styles apply at this width and below."
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Tablet"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Tablet styles apply at this width and below."
 msgstr ""
 
-#: admin/marqueex-admin.js:15
-msgid "Desktop"
-msgstr ""
-
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Reference width for the desktop controls."
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Included"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Not included"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Design & motion"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Content & media"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Store"
 msgstr ""
 
-#: admin/marqueex-admin.js:15
+#: admin/marqueex-admin.js:39
 msgid "Site tools"
 msgstr ""
 
 #. translators: %s: required plugin or feature, e.g. "WooCommerce".
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 #, js-format
 msgid "Needs %s"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "The WPXERO plugin family"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "Build more with the team behind MarqueeX"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "Free plugins that share MarqueeX’s approach: lightweight, no watermark, no lock-in. One click installs from WordPress.org — nothing happens until you press the button."
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "Free plugins"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "Active sites"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "Price"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "$0"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "Most popular"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "active sites"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "Details"
 msgstr ""
 
-#: admin/marqueex-admin.js:16
-msgid "New"
-msgstr ""
-
-#: admin/marqueex-admin.js:16
+#: admin/marqueex-admin.js:40
 msgid "Details on WordPress.org"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:41
 #, js-format
 msgid "%s on WordPress.org"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:41
 msgid "Elements"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:41
 msgid "Switch off anything you do not use. A switched-off element is not registered at all, and scripts and styles only ever load on pages that render a marquee."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:41
+msgid "Start and stop the bar on time."
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Start and stop on time"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Countdown"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "A live clock to the end of your offer."
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Live deadline clock"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Where it shows"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Pages, content types and devices."
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Pages and devices"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Let visitors hide the bar."
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Let visitors hide it"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Your bar"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Campaign"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "A scrolling announcement bar across the top of every page: a sale, free shipping, a launch, new opening hours."
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Show the bar"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "This bar has a schedule, countdown, targeting or close button from MarqueeX Pro. They are kept, but while Pro is not active the bar shows on every page, all the time."
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Campaign Bar settings"
+msgstr ""
+
+#: admin/marqueex-admin.js:41
+msgid "Scheduling, the countdown, targeting and the close button need MarqueeX Pro 0.5.0 or later. Update MarqueeX Pro to use them."
+msgstr ""
+
+#: admin/marqueex-admin.js:43
 #: dist/image-marquee/index.js:1
 #: dist/infinite-slider/index.js:1
 #: dist/news-ticker/index.js:1
@@ -2722,343 +3582,391 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Site-wide behaviour for every marquee. The defaults suit most sites."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Responsive breakpoints"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "The widths MarqueeX uses for the Tablet and Mobile settings in the block editor. Match them to your theme so a marquee changes at the same point everything else does. Values outside 1–3000 px, or a Mobile width that is not smaller than Tablet, fall back to the defaults."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Mobile must be smaller than Tablet. If you save like this, both go back to their defaults (480 px and 1024 px)."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Search engines & page source"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Generate a meta description from marquee text"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "When a page has a marquee and no SEO plugin, MarqueeX builds a meta description from the text your marquees carry. With Yoast or Rank Math active it only fills in a description they left empty."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Credit MarqueeX in the page source"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Adds an HTML comment naming MarqueeX on pages that use it. Invisible to visitors, and entirely optional."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Activate Pro"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Free vs Pro"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Scroll interactions"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Visitors spin the mouse wheel to speed a marquee up or reverse it, or drag it to scrub through and flick it with momentum. It eases back to your set speed on its own — or let scrolling set the direction."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Text, Image, News Ticker and Post Marquee widgets · every block"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Search by title and choose exactly which posts, pages or products scroll — from any mix of post types — in the order you want."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Advanced query"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Include or exclude posts by author and by taxonomy term, so a marquee shows precisely the content you mean."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Post Marquee widget"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Post card layouts"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Six content placements plus Overlay, Blury and Lighten text treatments for scrolling post cards."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Headline animations"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Eight more Animated Heading animations — 3D Rotation, Construct, Twist, Line, Wave, Swing, Tilt and Lean — plus gradient and image-masked text."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Animated Heading widget"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Word Roller transitions"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Four more ways to swap words in a sentence: Horizontal, Fade, Slide and Zoom."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Word Roller widget"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
+msgid "Campaign Bar: scrolling announcements across the top of every page"
+msgstr ""
+
+#: admin/marqueex-admin.js:43
 msgid "All 8 Elementor widgets and all 5 blocks"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Unlimited marquees on unlimited pages, no watermark"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Speed, direction, pause on hover, edge fade, responsive controls"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Posts, custom post types and WooCommerce products as a source"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
+msgid "Campaign Bar schedule: goes live and ends on its own"
+msgstr ""
+
+#: admin/marqueex-admin.js:43
+msgid "Live countdown to your deadline"
+msgstr ""
+
+#: admin/marqueex-admin.js:43
+msgid "Campaign Bar on chosen pages, post types and devices only"
+msgstr ""
+
+#: admin/marqueex-admin.js:43
+msgid "Close button that remembers each visitor’s choice"
+msgstr ""
+
+#: admin/marqueex-admin.js:43
 msgid "Drag to scroll, with flick momentum"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "\"Scroll sets direction\" mode"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Author and taxonomy include/exclude (Elementor)"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Post Marquee card layouts and text treatments (Elementor)"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "8 more Animated Heading animations"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Gradient and image-masked heading text"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "4 more Word Roller transitions"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Do I have to rebuild my marquees?"
+#: admin/marqueex-admin.js:43
+msgid "Do I have to rebuild my marquees or my bar?"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "No. Pro is an add-on that runs alongside the free plugin. It adds controls to the widgets and blocks you already use, so every marquee you have built keeps working and simply gains new options."
+#: admin/marqueex-admin.js:43
+msgid "No. Pro is an add-on that runs alongside the free plugin. It adds controls to the Campaign Bar and to the widgets and blocks you already use, so everything you have built keeps working and simply gains new options."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
+msgid "Does the schedule work on cached pages?"
+msgstr ""
+
+#: admin/marqueex-admin.js:43
+msgid "Yes. The bar also checks the time in each visitor’s browser, so a page cached before your sale ended still takes the bar down on time, and a visitor who closed it keeps it closed for as long as you choose."
+msgstr ""
+
+#: admin/marqueex-admin.js:43
 msgid "What happens if my license ends?"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Nothing breaks. Without an active license a marquee falls back to its free behaviour — it keeps scrolling, it just stops responding to the wheel and drag, and Pro-only styles revert to their free defaults."
+#: admin/marqueex-admin.js:43
+msgid "Nothing breaks. Your marquees keep scrolling; they just stop responding to the wheel and drag, and Pro-only styles go back to their free defaults. The Campaign Bar keeps your announcements but shows them on every page, all the time, until Pro is active again. Your schedule and countdown settings are kept."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Does Pro work in both Elementor and the block editor?"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Scroll interactions and hand-picked posts work in both. The heading animations, Word Roller transitions, card layouts and advanced query are Elementor widget features."
+#: admin/marqueex-admin.js:43
+msgid "The Campaign Bar works on any theme, whichever builder you use. Scroll interactions and hand-picked posts work in both. The heading animations, Word Roller transitions, card layouts and advanced query are Elementor widget features."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "How do I install it after buying?"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Checkout happens inside your WordPress dashboard. Afterwards you install the MarqueeX Pro plugin, activate your license, and the Pro controls appear in your existing widgets and blocks."
+#: admin/marqueex-admin.js:43
+msgid "Checkout is a secure Freemius checkout on wpxero.com. Afterwards you install the MarqueeX Pro plugin from your purchase email, activate your license, and the Pro controls appear on the Campaign Bar screen and in your existing widgets and blocks."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Your Pro license is ready to switch on"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Turn marquees people scroll past into ones they play with"
+#: admin/marqueex-admin.js:43
+msgid "Install and activate MarqueeX Pro to unlock the Campaign Bar’s schedule, countdown, targeting and close button, and everything below, on this site."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Install and activate MarqueeX Pro to unlock everything below on this site."
+#: admin/marqueex-admin.js:43
+msgid "Your Campaign Bar is free. Pro makes it a campaign you set up once: it goes live on time, counts down to the deadline and switches itself off when the offer ends."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Everything you build with the free plugin stays free. Pro adds interaction, control and polish on top — inside the widgets and blocks you already use."
+#: admin/marqueex-admin.js:43
+msgid "And for every marquee"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Live Pro demo"
+#: admin/marqueex-admin.js:43
+msgid "Pro also adds interaction and polish inside the widgets and blocks you already use."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Drag it, or scroll over it"
+#: admin/marqueex-admin.js:43
+msgid "Go on, drag it"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "This is the real interaction your visitors get: wheel to speed up or reverse, drag to scrub, release to flick."
-msgstr ""
-
-#: admin/marqueex-admin.js:17
-msgid "What Pro adds"
-msgstr ""
-
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Free vs Pro, side by side"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Free has no limits on how much you build. Pro adds the extras."
+#: admin/marqueex-admin.js:43
+msgid "Free has no limits on how much you build. Pro adds the campaign tools and the extras."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Feature"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Questions"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Switch Pro on for this site"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
-msgid "Give your visitors something to play with"
+#: admin/marqueex-admin.js:43
+msgid "Make your next sale end on time"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Our plugins"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "You already use every plugin we would suggest"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Thank you for building with WPXERO."
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Search plugins"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Search plugins…"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Filter by category"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Sort"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "Popular"
 msgstr ""
 
-#: admin/marqueex-admin.js:17
+#: admin/marqueex-admin.js:43
 msgid "For your site"
 msgstr ""
 
 #. translators: %d: number of plugins shown.
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 #, js-format
 msgid "%d plugin"
 msgid_plural "%d plugins"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 msgid "No plugins match that"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 msgid "Clear filters"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 msgid "Failed to load settings"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 msgid "Something went wrong, please, try again…"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 msgid "Failed to test integration"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 msgid "Testing…"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 msgid "Test failed"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
-msgid "Unsaved changes"
-msgstr ""
-
-#: admin/marqueex-admin.js:18
-msgid "You have unsaved changes"
-msgstr ""
-
-#: admin/marqueex-admin.js:18
-msgid "Discard"
-msgstr ""
-
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 msgid "Settings saved"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:44
 msgid "Could not save settings"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#. translators: %d: number of elements being switched off.
+#: admin/marqueex-admin.js:45
+#, js-format
+msgid "Switch off %d element that is live?"
+msgid_plural "Switch off %d elements that are live?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/marqueex-admin.js:45
+msgid "Visitors stop seeing them on those pages as soon as you save. Nothing is deleted — switch them back on to restore them."
+msgstr ""
+
+#: admin/marqueex-admin.js:45
+msgid "Visitors stop seeing it on those pages as soon as you save. Nothing is deleted — switch it back on to restore it."
+msgstr ""
+
+#: admin/marqueex-admin.js:45
+msgid "Visitors stop seeing it on that page as soon as you save. Nothing is deleted — switch it back on to restore it."
+msgstr ""
+
+#: admin/marqueex-admin.js:45
+msgid "Go back"
+msgstr ""
+
+#: admin/marqueex-admin.js:45
+msgid "Switch off and save"
+msgstr ""
+
+#: admin/marqueex-admin.js:45
+msgid "Unsaved changes"
+msgstr ""
+
+#: admin/marqueex-admin.js:45
+msgid "You have unsaved changes"
+msgstr ""
+
+#: admin/marqueex-admin.js:45
+msgid "Discard"
+msgstr ""
+
+#: admin/marqueex-admin.js:45
 msgid "Saving…"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:45
 msgid "Save changes"
 msgstr ""
 
-#: admin/marqueex-admin.js:18
+#: admin/marqueex-admin.js:45
 msgid "MarqueeX sections"
 msgstr ""
 
@@ -3080,12 +3988,6 @@ msgstr ""
 
 #: dist/image-marquee/index.js:1
 msgid "Replace"
-msgstr ""
-
-#: dist/image-marquee/index.js:1
-#: dist/marqueex.js:1
-#: dist/post-marquee/index.js:3
-msgid "Remove"
 msgstr ""
 
 #: dist/image-marquee/index.js:1
@@ -3140,13 +4042,6 @@ msgstr ""
 #: dist/infinite-slider/index.js:1
 #: dist/text-marquee/index.js:1
 msgid "Reverse"
-msgstr ""
-
-#: dist/image-marquee/index.js:1
-#: dist/infinite-slider/index.js:1
-#: dist/news-ticker/index.js:1
-#: dist/text-marquee/index.js:1
-msgid "Pause on hover"
 msgstr ""
 
 #: dist/image-marquee/index.js:1
@@ -3246,10 +4141,6 @@ msgid "Add an image to get started."
 msgstr ""
 
 #: dist/infinite-slider/index.js:1
-msgid "Direction"
-msgstr ""
-
-#: dist/infinite-slider/index.js:1
 msgid "Duration"
 msgstr ""
 
@@ -3294,15 +4185,7 @@ msgid "Sunrise"
 msgstr ""
 
 #: dist/marqueex.js:1
-msgid "Ocean"
-msgstr ""
-
-#: dist/marqueex.js:1
 msgid "Purple"
-msgstr ""
-
-#: dist/marqueex.js:1
-msgid "Sunset"
 msgstr ""
 
 #: dist/marqueex.js:1
@@ -3323,10 +4206,6 @@ msgstr ""
 
 #: dist/marqueex.js:1
 msgid "Customize Icon"
-msgstr ""
-
-#: dist/marqueex.js:1
-msgid "Reset"
 msgstr ""
 
 #: dist/marqueex.js:1
@@ -3371,6 +4250,16 @@ msgstr ""
 
 #: dist/news-ticker/index.js:1
 msgid "Text / Symbol"
+msgstr ""
+
+#: dist/news-ticker/index.js:1
+#: dist/text-marquee/index.js:1
+msgid "Put it in the Campaign Bar too: it shows at the top of every page, ends on time and counts down to the end."
+msgstr ""
+
+#: dist/news-ticker/index.js:1
+#: dist/text-marquee/index.js:1
+msgid "Put it in the Campaign Bar too, so it shows at the top of every page. With MarqueeX Pro the bar also ends on time and counts down to the end."
 msgstr ""
 
 #: dist/news-ticker/index.js:1
@@ -3442,23 +4331,10 @@ msgstr ""
 msgid "Nothing selected yet — the marquee shows the latest entries until you pick some."
 msgstr ""
 
-#: dist/post-marquee/index.js:2
-#: dist/post-marquee/index.js:3
-msgid "(no title)"
-msgstr ""
-
 #. translators: %d: post ID.
 #: dist/post-marquee/index.js:3
 #, js-format
 msgid "#%d (unavailable)"
-msgstr ""
-
-#: dist/post-marquee/index.js:3
-msgid "Move up"
-msgstr ""
-
-#: dist/post-marquee/index.js:3
-msgid "Move down"
 msgstr ""
 
 #: dist/post-marquee/index.js:3
@@ -3479,6 +4355,14 @@ msgstr ""
 
 #: dist/post-marquee/index.js:3
 msgid "Nothing left to add in this post type."
+msgstr ""
+
+#: dist/post-marquee/index.js:3
+msgid "Featuring products?"
+msgstr ""
+
+#: dist/post-marquee/index.js:3
+msgid "With MarqueeX Pro you pick exactly which products scroll, such as best sellers or this week’s deals, and the order they scroll in."
 msgstr ""
 
 #: dist/post-marquee/index.js:3

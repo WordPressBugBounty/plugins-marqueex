@@ -137,12 +137,26 @@ class AnimatedHeading extends Widget_Base {
                     <span class="marqueex-before-text"><?php echo esc_html($before); ?></span>
                 <?php endif; ?>
 
+                <?php
+                // Screen readers get one stable sentence; the animated copies (half-typed
+                // words, every rotating word at once) are hidden from them.
+                // Wave, Swing, Tilt and Lean show every word at once; the rest show one at a time.
+                $all_texts = array_values(array_filter(array_map(function ($text_item) {
+                    return is_array($text_item) ? trim((string) ($text_item['marqueex_animated_text'] ?? '')) : '';
+                }, (array) $texts), 'strlen'));
+                $sr_text = in_array($animation, ['wave', 'swing', 'tilt', 'lean'], true)
+                    ? implode(' ', $all_texts)
+                    : ($all_texts[0] ?? '');
+                if ($sr_text !== ''): ?>
+                    <span class="sr-only"><?php echo esc_html($sr_text); ?></span>
+                <?php endif; ?>
+
                 <?php if (in_array($animation, ['slide', 'slide-horizontal', 'rotation-3d'])): ?>
-                    <div class="marqueex-animated-text-container">
+                    <div class="marqueex-animated-text-container" aria-hidden="true">
                     <?php endif; ?>
 
                     <?php if (!empty($texts)): ?>
-                        <span class="marqueex-texts-wrapper <?php echo esc_attr($textEffectType); ?>"
+                        <span aria-hidden="true" class="marqueex-texts-wrapper <?php echo esc_attr($textEffectType); ?>"
                             data-animation="<?php echo esc_attr($animation); ?>"
                             data-animation-speed="<?php echo esc_attr($animationSpeed); ?>"
                             data-is-pause-on-hover="<?php echo esc_attr($isPauseOnHover); ?>"
