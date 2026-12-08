@@ -24,7 +24,6 @@ const PROPERTIES = array(
     'bottom',
     'boxShadow',
     'color',
-    'customCSS',
     'display',
     'flexBasis',
     'flexDirection',
@@ -115,10 +114,28 @@ class CSSBuilder {
         // property (Property::parse() does not reset those fields).
         $property = new Property();
         $property->set_property($name);
-        if (in_array($property->name, PROPERTIES) && (null !== $value)) {
+        if (in_array($property->name, PROPERTIES, true) && self::is_safe_value($value)) {
             $state = &$this->state[$this->state_name($property)];
             $state[$property->name] = $value;
         }
+    }
+
+    /**
+     * Whether a block attribute value may be printed as a CSS declaration value.
+     *
+     * Block attributes are author-controlled (Contributor+) and land in an
+     * inline <style>. Braces would close the block's own ruleset and style the
+     * whole page; angle brackets and backslashes (CSS escapes can spell a brace)
+     * have no use in the supported properties. Arrays are not CSS values.
+     *
+     * @param mixed $value
+     * @return bool
+     */
+    private static function is_safe_value($value): bool {
+        if (is_int($value) || is_float($value)) {
+            return true;
+        }
+        return is_string($value) && '' !== $value && !preg_match('/[{}<>\\\\]/', $value);
     }
 
     /**

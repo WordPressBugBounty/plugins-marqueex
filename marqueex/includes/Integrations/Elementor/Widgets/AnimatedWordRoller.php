@@ -86,10 +86,15 @@ class AnimatedWordRoller extends Widget_Base {
      */
     protected function render() {
         $settings = $this->get_settings_for_display();
-        $total_words = !empty($settings['marqueex_word_roller_words']) ? count($settings['marqueex_word_roller_words']) : 0;
+        $total_words = is_array($settings['marqueex_word_roller_words'] ?? null) ? count($settings['marqueex_word_roller_words']) : 0;
         $rotation_delay = !empty($settings['marqueex_word_roller_delay']) ? $settings['marqueex_word_roller_delay'] : 1;
         $visible_words = !empty($settings['marqueex_word_roller_visible_words']) ? $settings['marqueex_word_roller_visible_words'] : 5;
-        $html_tag = isset($settings['marqueex_word_roller_html_tag']) ? $settings['marqueex_word_roller_html_tag'] : 'h2';
+        // Elementor does not enforce SELECT options on save: allowlist the tag.
+        $html_tag = \Wpxero\Marqueex\Utils\Markup::html_tag(
+            $settings['marqueex_word_roller_html_tag'] ?? 'h2',
+            ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div'],
+            'h2'
+        );
         $animation_type = $settings['marqueex_word_roller_animation_type'] ?? 'vertical';
         $pause_on_hover = $settings['marqueex_word_roller_pause_on_hover'] ?? 'no';
 
@@ -106,7 +111,7 @@ class AnimatedWordRoller extends Widget_Base {
         }
 ?>
         <div class="marqueex-word-roller-main-wrapper">
-            <<?php echo esc_attr($html_tag); ?> class="marqueex-word-roller-container">
+            <<?php echo tag_escape($html_tag); ?> class="marqueex-word-roller-container">
                 <?php if (!empty($settings['marqueex_word_roller_title'])): ?>
                     <span class="marqueex-fixed-text marqueex-word-roller-heading">
                         <?php echo esc_html($settings['marqueex_word_roller_title']); ?>
@@ -136,7 +141,7 @@ class AnimatedWordRoller extends Widget_Base {
                         data-pause-on-hover="<?php echo esc_attr($pause_on_hover); ?>">
 
                         <?php
-                        if (!empty($settings['marqueex_word_roller_words'])):
+                        if (is_array($settings['marqueex_word_roller_words'] ?? null)):
                             foreach ($settings['marqueex_word_roller_words'] as $item):
                         ?>
                                 <div class="marqueex-rotate-text">
@@ -159,7 +164,7 @@ class AnimatedWordRoller extends Widget_Base {
 
                     </div>
                 </div>
-            </<?php echo esc_attr($html_tag); ?>>
+            </<?php echo tag_escape($html_tag); ?>>
         </div>
 <?php
     }

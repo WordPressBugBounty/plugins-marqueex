@@ -126,7 +126,7 @@ class NewsTicker extends Widget_Base {
                 'condition' => [
                     'content_type' => 'custom',
                 ],
-                'title_field' => '{{{ text }}}',
+                'title_field' => '{{ text }}',
                 'default' => [
                     [
                         'text' => __('Breaking news: Your first news content here...', 'marqueex'),
@@ -1653,7 +1653,7 @@ class NewsTicker extends Widget_Base {
 
         // Security: Validate HTML tag
         $allowed_tags = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span'];
-        if (!in_array($label_tag, $allowed_tags)) {
+        if (!in_array($label_tag, $allowed_tags, true)) {
             $label_tag = 'div';
         }
 
@@ -1720,7 +1720,7 @@ class NewsTicker extends Widget_Base {
             // if (mb_strlen($title) > $trim_length) {
             //     $title = mb_substr($title, 0, $trim_length) . '...';
             // }
-            $title = wp_trim_words($title, $settings['title_trim_length'], '...');
+            $title = wp_trim_words($title, max(1, min(200, intval($settings['title_trim_length'] ?? 50))), '...');
         }
 
         $url = $this->get_post_url($post);
@@ -1780,13 +1780,13 @@ class NewsTicker extends Widget_Base {
      * @param WP_Post $post Current post object
      */
     private function render_separator($settings, $post) {
-        $separator_type = $settings['separator_type'] ?? 'none';
+        $separator_type = sanitize_html_class((string) ($settings['separator_type'] ?? 'none'));
 
         if ($separator_type === 'none') {
             return;
         }
 
-        $separator_preset = $settings['separator_style_preset'] ?? 'modern';
+        $separator_preset = sanitize_html_class((string) ($settings['separator_style_preset'] ?? 'modern'));
         $separator_classes = 'marqueex-separator marqueex-separator-' . esc_attr($separator_type) . ' marqueex-separator-preset-' . esc_attr($separator_preset);
 
         echo '<span class="' . esc_attr($separator_classes) . '">';
@@ -1828,13 +1828,13 @@ class NewsTicker extends Widget_Base {
      * @param array $settings Widget settings
      */
     private function render_separator_for_custom($settings) {
-        $separator_type = $settings['separator_type'] ?? 'none';
+        $separator_type = sanitize_html_class((string) ($settings['separator_type'] ?? 'none'));
 
         if ($separator_type === 'none') {
             return;
         }
 
-        $separator_preset = $settings['separator_style_preset'] ?? 'modern';
+        $separator_preset = sanitize_html_class((string) ($settings['separator_style_preset'] ?? 'modern'));
         $separator_classes = 'marqueex-separator marqueex-separator-' . esc_attr($separator_type) . ' marqueex-separator-preset-' . esc_attr($separator_preset);
 
         echo '<span class="' . esc_attr($separator_classes) . '">';

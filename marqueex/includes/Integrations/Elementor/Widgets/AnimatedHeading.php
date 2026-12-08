@@ -92,7 +92,12 @@ class AnimatedHeading extends Widget_Base {
      */
     protected function render() {
         $settings = $this->get_settings_for_display();
-        $tag = $settings['marqueex_heading_tag'] ?? 'h2';
+        // Elementor does not enforce SELECT options on save: allowlist the tag.
+        $tag = \Wpxero\Marqueex\Utils\Markup::html_tag(
+            $settings['marqueex_heading_tag'] ?? 'h2',
+            ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'p'],
+            'h2'
+        );
         $before = $settings['marqueex_before_text'] ?? '';
         $after = $settings['marqueex_after_text'] ?? '';
         $texts = $settings['marqueex_animated_texts'] ?? [];
@@ -132,7 +137,7 @@ class AnimatedHeading extends Widget_Base {
         }
 ?>
         <div class="marqueex-animated-heading marqueex-animation-on">
-            <<?php echo esc_html($tag); ?> class="marqueex-heading <?php echo esc_attr($animation); ?><?php echo ($animation === 'line') ? ' ' . esc_attr($lineType) : ''; ?>">
+            <<?php echo tag_escape($tag); ?> class="marqueex-heading <?php echo esc_attr($animation); ?><?php echo ($animation === 'line') ? ' ' . esc_attr($lineType) : ''; ?>">
                 <?php if ($before): ?>
                     <span class="marqueex-before-text"><?php echo esc_html($before); ?></span>
                 <?php endif; ?>
@@ -197,7 +202,7 @@ class AnimatedHeading extends Widget_Base {
                 <?php if ($after): ?>
                     <span class="marqueex-after-text"><?php echo esc_html($after); ?></span>
                 <?php endif; ?>
-            </<?php echo esc_html($tag); ?>>
+            </<?php echo tag_escape($tag); ?>>
         </div>
 <?php
     }

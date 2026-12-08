@@ -121,7 +121,7 @@ class TestimonialMarquee extends Widget_Base {
                         'rating' => 5,
                     ],
                 ],
-                'title_field' => '{{{ name }}}',
+                'title_field' => '{{ name }}',
             ]
         );
 

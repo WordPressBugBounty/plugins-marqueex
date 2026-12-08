@@ -138,7 +138,7 @@ class TextMarquee extends Widget_Base {
                 'condition' => [
                     'content_type' => 'custom',
                 ],
-                'title_field' => '{{{ text }}}',
+                'title_field' => '{{ text }}',
                 'default' => [
                     [
                         'text' => __('Breaking news: Your first news content here...', 'marqueex'),
@@ -1581,13 +1581,13 @@ class TextMarquee extends Widget_Base {
      * @param WP_Post $post Current post object
      */
     private function render_separator($settings, $post) {
-        $separator_type = $settings['separator_type'] ?? 'none';
+        $separator_type = sanitize_html_class((string) ($settings['separator_type'] ?? 'none'));
 
         if ($separator_type === 'none') {
             return;
         }
 
-        $separator_preset = $settings['separator_style_preset'] ?? 'modern';
+        $separator_preset = sanitize_html_class((string) ($settings['separator_style_preset'] ?? 'modern'));
         $separator_classes = 'marqueex-separator marqueex-separator-' . esc_attr($separator_type) . ' marqueex-separator-preset-' . esc_attr($separator_preset);
 
         echo '<span class="' . esc_attr($separator_classes) . '">';
@@ -1623,12 +1623,12 @@ class TextMarquee extends Widget_Base {
         echo '</span>';
     }
     private function render_icons($settings, $icon) {
-        $separator_type = $settings['separator_type'] ?? 'icon';
+        $separator_type = sanitize_html_class((string) ($settings['separator_type'] ?? 'icon'));
 
         if ($separator_type === 'none') {
             return;
         }
-        $separator_preset = $settings['separator_style_preset'] ?? 'modern';
+        $separator_preset = sanitize_html_class((string) ($settings['separator_style_preset'] ?? 'modern'));
         $separator_classes = 'marqueex-separator marqueex-separator-icon marqueex-separator-preset-' . esc_attr($separator_preset);
 
         if (!empty($icon['value'])) {
@@ -1646,13 +1646,13 @@ class TextMarquee extends Widget_Base {
      * @param array $settings Widget settings
      */
     private function render_separator_for_custom($settings) {
-        $separator_type = $settings['separator_type'] ?? 'none';
+        $separator_type = sanitize_html_class((string) ($settings['separator_type'] ?? 'none'));
 
         if ($separator_type === 'none') {
             return;
         }
 
-        $separator_preset = $settings['separator_style_preset'] ?? 'modern';
+        $separator_preset = sanitize_html_class((string) ($settings['separator_style_preset'] ?? 'modern'));
         $separator_classes = 'marqueex-separator marqueex-separator-' . esc_attr($separator_type) . ' marqueex-separator-preset-' . esc_attr($separator_preset);
 
         echo '<span class="' . esc_attr($separator_classes) . '">';

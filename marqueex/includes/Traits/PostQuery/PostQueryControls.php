@@ -258,11 +258,19 @@ trait PostQueryControls {
         $posts_per_page = min(50, max(1, intval($settings['posts_per_page'])));
         $post_source    = sanitize_text_field($settings['posts_source']);
 
+        // Only public post types (what the Source dropdown offers): the
+        // setting is author-controlled, so an unchecked value would list
+        // titles of internal post types. Non-type sources (Pro's
+        // manual_selection) set their own post_type through the
+        // marqueex/query/args filter.
+        $post_type_object = get_post_type_object($post_source);
+        $post_type        = ($post_type_object && $post_type_object->public) ? $post_source : 'post';
+
         $args = [
             'post_status'    => 'publish',
             'posts_per_page' => $posts_per_page,
             'no_found_rows'  => true,
-            'post_type'      => $post_source ?: 'post',
+            'post_type'      => $post_type,
         ];
 
         // Ignore sticky posts
@@ -282,8 +290,10 @@ trait PostQueryControls {
         }
 
         // Order
-        $args['orderby'] = sanitize_text_field($settings['posts_orderby']);
-        $args['order']   = strtoupper(sanitize_text_field($settings['posts_order']));
+        // Order: only what the controls offer (settings are author-controlled).
+        $orderby         = (string) $settings['posts_orderby'];
+        $args['orderby'] = in_array($orderby, ['title', 'ID', 'date', 'author', 'comment_count', 'menu_order', 'modified', 'rand'], true) ? $orderby : 'date';
+        $args['order']   = 'ASC' === strtoupper((string) $settings['posts_order']) ? 'ASC' : 'DESC';
 
         // Offset
         if (!empty($settings['posts_offset']) && intval($settings['posts_offset']) > 0) {
@@ -319,11 +329,11 @@ trait PostQueryControls {
                     $date_query['after'] = '-1 year';
                     break;
                 case 'exact':
-                    if (!empty($settings['posts_date_after'])) {
-                        $date_query['after'] = $settings['posts_date_after'];
+                    if (!empty($settings['posts_date_after']) && is_string($settings['posts_date_after'])) {
+                        $date_query['after'] = sanitize_text_field($settings['posts_date_after']);
                     }
-                    if (!empty($settings['posts_date_before'])) {
-                        $date_query['before'] = $settings['posts_date_before'];
+                    if (!empty($settings['posts_date_before']) && is_string($settings['posts_date_before'])) {
+                        $date_query['before'] = sanitize_text_field($settings['posts_date_before']);
                     }
                     $date_query['inclusive'] = true;
                     break;

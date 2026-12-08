@@ -84,7 +84,7 @@ trait ContentControls {
                         'marqueex_word_roller_text' => __('Attorneys', 'marqueex'),
                     ],
                 ],
-                'title_field' => '{{{ marqueex_word_roller_text }}}',
+                'title_field' => '{{ marqueex_word_roller_text }}',
             ]
         );
 

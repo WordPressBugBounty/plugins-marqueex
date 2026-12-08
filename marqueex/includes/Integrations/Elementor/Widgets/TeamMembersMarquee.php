@@ -106,7 +106,7 @@ class TeamMembersMarquee extends Widget_Base {
                         'member_role' => __('Designer', 'marqueex'),
                     ],
                 ],
-                'title_field' => '{{{ member_name }}}',
+                'title_field' => '{{ member_name }}',
             ]
         );
 

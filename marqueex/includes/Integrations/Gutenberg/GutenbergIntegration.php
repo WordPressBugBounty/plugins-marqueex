@@ -406,16 +406,16 @@ class GutenbergIntegration {
         $registry = WP_Block_Type_Registry::get_instance(); // Get the block type registry instance
         $attrs = $block['attrs'] ?? array();
         $block_id = $attrs['blockId'] ?? '';
-        if ($block_id) {
+        // Attributes are author-controlled and printed into an inline <style>:
+        // the id becomes part of the selector, so keep it to an id's characters.
+        if (is_string($block_id) && preg_match('/^[A-Za-z0-9_-]+$/', $block_id)) {
+            $block_type = $registry->get_registered($block['blockName'] ?? '');
             foreach ($attrs as $attr => $value) {
                 if (is_array($value) && !empty($value)) {
-                    $selector = $value['__selector__'] ?? null;
-                    if (!$selector) {
-                        $block_type = $registry->get_registered($block['blockName']);
-                        if ($block_type) {
-                            $selector = $block_type->attributes[$attr]['selector'] ?? null;
-                        }
-                    }
+                    // Only the selector declared in block.json. A selector read
+                    // from the attribute itself (the old `__selector__`) could
+                    // target anything on the page; no block sets one.
+                    $selector = $block_type ? ($block_type->attributes[$attr]['selector'] ?? null) : null;
                     $css .= $this->build_css("marqueex-$block_id", $value, array('selector' => $selector));
                 }
             }

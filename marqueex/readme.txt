@@ -3,7 +3,7 @@ Contributors: wpxero
 Tags: marquee, news ticker, logo carousel, scrolling text, elementor
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 0.8.0
+Stable tag: 0.8.1
 Requires PHP: 7.4
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -232,6 +232,9 @@ Post in the plugin's support forum on WordPress.org, or read the [documentation]
 
 == Upgrade Notice ==
 
+= 0.8.1 =
+Security release: fixes stored cross-site scripting in two Elementor widgets and hardens every marquee. Update now.
+
 = 0.8.0 =
 New: a site-wide Campaign Bar for announcements on every page, under MarqueeX → Campaign Bar. Your marquees are unchanged — safe to update.
 
@@ -248,6 +251,13 @@ A brand-new admin dashboard, Elements and Free vs Pro screens, and a save fix. Y
 New logo and a clearer plugin description. No functional changes — safe to update.
 
 == Changelog ==
+
+= 0.8.1 – December 8, 2026 =
+* Security: Fixed stored cross-site scripting in the Animated Word Roller (CVE-2026-146617) and Animated Heading (CVE-2026-146615) widgets, where a user who can edit posts could save an unsafe value as the heading tag. Thanks to Wordfence for the responsible disclosure.
+* Security: Hardened the repeated copy of every marquee, the separators and the repeater titles in the Elementor panel, so text typed into a marquee can never become markup.
+* Security: Block design styles only accept plain CSS values and only style their own block.
+* Security: Post titles shown in the block editor are read as plain text.
+* Fixed: A Post Marquee or a marquee showing posts only lists public post types, and its order settings only take the listed values.
 
 = 0.8.0 – December 6, 2026 =
 * Added: Campaign Bar, a site-wide announcement bar under MarqueeX → Campaign Bar. Start from a ready-made bar or type your own announcements, add links and a label, pick one of twelve colour schemes or your own colours, solid or a gradient, set the speed and direction, and keep it at the top while visitors scroll. A live preview shows the bar on desktop or phone as you edit, it works with any theme, right-to-left sites included, it stops while a keyboard user is on one of its links, and nothing loads while it is off.

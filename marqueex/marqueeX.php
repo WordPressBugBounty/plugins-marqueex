@@ -5,7 +5,7 @@
  * Description:       Add a marquee, news ticker, logo carousel or scrolling post slider in Elementor or the block editor. 8 widgets, 5 blocks, lightweight CSS animation.
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Version:           0.8.0
+ * Version:           0.8.1
  * Author:            WPXERO
  * Author URI:        https://wpxero.com
  * License:           GPL-2.0-or-later
@@ -113,7 +113,7 @@ class MarqueeX {
         define('MARQUEEX_FILE', __FILE__);
         define('MARQUEEX_NAMESPACE', 'MARQUEEX');
         define('MARQUEEX_SLUG', 'marqueex');
-        define('MARQUEEX_VERSION', '0.8.0');
+        define('MARQUEEX_VERSION', '0.8.1');
         define('MARQUEEX_DIR_PATH', plugin_dir_path(__FILE__));
         define('MARQUEEX_ADMIN_URL', plugin_dir_url(__FILE__));
         define('MARQUEEX_WP_VERSION', (float) get_bloginfo('version'));

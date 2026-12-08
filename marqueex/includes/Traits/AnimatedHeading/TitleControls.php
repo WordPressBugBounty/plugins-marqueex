@@ -42,7 +42,7 @@ trait TitleControls {
             'default' => [
                 ['marqueex_animated_text' => 'Animated Text'],
             ],
-            'title_field' => '{{{ marqueex_animated_text }}}',
+            'title_field' => '{{ marqueex_animated_text }}',
         ]);
 
         $this->add_control('marqueex_after_text', [

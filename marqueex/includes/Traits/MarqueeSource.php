@@ -56,7 +56,14 @@ trait MarqueeSource {
         ]);
 
         // Security: Sanitize and validate inputs
-        $post_type = sanitize_text_field($settings['post_type']);
+        $post_type = sanitize_key((string) $settings['post_type']);
+        // Only public post types (what the Source dropdown offers): the
+        // setting is author-controlled, so an unchecked value would list
+        // titles of internal post types.
+        $post_type_object = get_post_type_object($post_type);
+        if (!$post_type_object || !$post_type_object->public) {
+            $post_type = 'post';
+        }
         $posts_per_page = min(50, max(1, intval($settings['posts_per_page']))); // Limit to prevent performance issues
         $orderby = in_array($settings['orderby'], ['date', 'title', 'rand', 'menu_order', 'comment_count'], true) ? $settings['orderby'] : 'date';
         $order = strtoupper($settings['order']) === 'ASC' ? 'ASC' : 'DESC';
