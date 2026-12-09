@@ -2,8 +2,8 @@
 Contributors: wpxero
 Tags: marquee, news ticker, logo carousel, scrolling text, elementor
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 0.8.1
+Tested up to: 7.2
+Stable tag: 0.8.2
 Requires PHP: 7.4
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -232,6 +232,9 @@ Post in the plugin's support forum on WordPress.org, or read the [documentation]
 
 == Upgrade Notice ==
 
+= 0.8.2 =
+Compatibility update for WordPress 7.2. Safe drop-in update.
+
 = 0.8.1 =
 Security release: fixes stored cross-site scripting in two Elementor widgets and hardens every marquee. Update now.
 
@@ -251,6 +254,9 @@ A brand-new admin dashboard, Elements and Free vs Pro screens, and a save fix. Y
 New logo and a clearer plugin description. No functional changes — safe to update.
 
 == Changelog ==
+
+= 0.8.2 – December 9, 2026 =
+* Tested with WordPress 7.2.
 
 = 0.8.1 – December 8, 2026 =
 * Security: Fixed stored cross-site scripting in the Animated Word Roller (CVE-2026-146617) and Animated Heading (CVE-2026-146615) widgets, where a user who can edit posts could save an unsafe value as the heading tag. Thanks to Wordfence for the responsible disclosure.

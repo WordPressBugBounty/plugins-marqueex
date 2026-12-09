@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpxero/marqueex',
-        'pretty_version' => '0.8.1',
-        'version' => '0.8.1.0',
-        'reference' => 'db1f9bb6c65ccb455fba511b86716e7f7e7e05e3',
+        'pretty_version' => '0.8.2',
+        'version' => '0.8.2.0',
+        'reference' => '7dd990948ab1ba14a97b6f2b00f06e35dddc791f',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'wpxero/marqueex' => array(
-            'pretty_version' => '0.8.1',
-            'version' => '0.8.1.0',
-            'reference' => 'db1f9bb6c65ccb455fba511b86716e7f7e7e05e3',
+            'pretty_version' => '0.8.2',
+            'version' => '0.8.2.0',
+            'reference' => '7dd990948ab1ba14a97b6f2b00f06e35dddc791f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

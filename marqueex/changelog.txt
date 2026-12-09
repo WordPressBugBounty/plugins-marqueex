@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 0.8.2 – December 9, 2026 =
+* Tested with WordPress 7.2.
+
 = 0.8.1 – December 8, 2026 =
 * Security: Fixed stored cross-site scripting in the Animated Word Roller (CVE-2026-146617) and Animated Heading (CVE-2026-146615) widgets, where a user who can edit posts could save an unsafe value as the heading tag. Thanks to Wordfence for the responsible disclosure.
 * Security: Hardened the repeated copy of every marquee, the separators and the repeater titles in the Elementor panel, so text typed into a marquee can never become markup.
